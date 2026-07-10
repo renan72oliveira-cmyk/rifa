@@ -1,0 +1,163 @@
+🔧 MODAIS CONFLITANTES CORRIGIDOS!
+
+❌ PROBLEMA IDENTIFICADO:
+- Modal do WhatsApp interferindo com modal de upsell
+- Modal de upsell reabrindo sem parar
+- Conflito entre diferentes tipos de modal
+- Event listeners duplicados
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 Novo Script (assets/js/upsell-fixed.js):
+   - Sistema completamente reescrito
+   - Controle de estado para evitar conflitos
+   - Listeners específicos para cada modal
+   - Prevenção de múltiplas execuções
+
+2. 🎯 Controle de Estado:
+   - `upsellShown`: impede múltiplas exibições
+   - `whatsappModalClosed`: controla fechamento do WhatsApp
+   - Verificações antes de cada ação
+
+3. 🎯 Listeners Específicos:
+   - Apenas botões do modal do WhatsApp
+   - Seletores específicos por ID
+   - Remoção de listeners genéricos
+
+4. 🎯 Página Atualizada (pages/orders/view_order.php):
+   - Agora usa upsell-fixed.js
+   - Script corrigido carregado
+
+📋 MELHORIAS IMPLEMENTADAS:
+
+1. 🔍 **Monitoramento Inteligente:**
+   - Aguarda modal do WhatsApp aparecer
+   - Listeners específicos por modal
+   - Verificação de estado antes de ações
+
+2. 🚫 **Prevenção de Conflitos:**
+   - Remove modal existente antes de criar novo
+   - Verifica se já foi mostrado
+   - Controla fechamento do WhatsApp
+
+3. 🎯 **Seletores Específicos:**
+   - `#paymentModal [data-bs-dismiss="modal"]` (apenas WhatsApp)
+   - Evita conflito com outros modais
+   - Listeners direcionados
+
+4. ⏱️ **Timing Otimizado:**
+   - Aguarda 1.5s após fechamento do WhatsApp
+   - Tempo suficiente para transição
+   - Evita sobreposição
+
+📋 COMO FUNCIONA AGORA:
+
+1. 🎯 **Inicialização:**
+   - Detecta página de compra
+   - Aguarda modal do WhatsApp aparecer
+   - Configura listeners específicos
+
+2. 📱 **Modal do WhatsApp:**
+   - Observa mudanças de estilo
+   - Monitora botão de fechar específico
+   - Marca como fechado quando detectado
+
+3. 🎁 **Modal de Upsell:**
+   - Só aparece após WhatsApp fechado
+   - Remove modal existente antes de criar
+   - Controle de estado para evitar duplicação
+
+4. 🚀 **Processamento:**
+   - Logs detalhados mantidos
+   - API de debug utilizada
+   - Redirecionamento funcionando
+
+📋 COMO TESTAR:
+
+1. 🔍 **Acesse a página de compra:**
+   ```
+   https://tropicapremios.site/compra/b15e79a8e01b385c5fc567f859c073ec
+   ```
+
+2. 📱 **Teste o fluxo completo:**
+   - Aguarde modal do WhatsApp aparecer
+   - Clique "Fechar" no modal do WhatsApp
+   - Aguarde modal de upsell aparecer
+   - Teste seletor de quantidade
+   - Clique "Participar"
+
+3. 🔄 **Teste múltiplas vezes:**
+   - Feche e reabra a página
+   - Verifique se não há conflitos
+   - Confirme que upsell não reabre
+
+📊 LOGS ESPERADOS:
+
+```
+Upsell: Página de compra detectada, iniciando monitoramento...
+Upsell: Monitorando modal do WhatsApp...
+Upsell: Modal do WhatsApp não encontrado, aguardando...
+Upsell: Modal do WhatsApp encontrado
+Upsell: Modal do WhatsApp fechado
+Upsell: Exibindo upsell pós-compra...
+Upsell: Dados extraídos: {quantity: 190, price: 13.30, product: "Produto X", productId: "1"}
+Upsell: Buscando configurações para post_purchase
+=== INICIANDO PROCESSAMENTO DE UPSELL ===
+...
+```
+
+🚨 SE AINDA HOUVER PROBLEMA:
+
+1. ❌ **Modal não aparece:**
+   - Verifique se WhatsApp modal existe
+   - Confirme se script está carregando
+   - Verifique console para erros
+
+2. ❌ **Modal reabre:**
+   - Verifique se `upsellShown` está funcionando
+   - Confirme se listeners estão específicos
+   - Verifique se modal anterior foi removido
+
+3. ❌ **Conflito entre modais:**
+   - Confirme se seletores são específicos
+   - Verifique se não há listeners duplicados
+   - Teste com outros modais da página
+
+🔧 SOLUÇÕES:
+
+1. 🗄️ **Se modal não aparece:**
+   - Verifique se `paymentModal` existe
+   - Confirme se script está na página
+   - Verifique logs no console
+
+2. 🔍 **Se modal reabre:**
+   - Verifique controle de estado
+   - Confirme se `upsellShown` está sendo setado
+   - Verifique se modal anterior é removido
+
+3. 🛠️ **Se há conflitos:**
+   - Verifique seletores específicos
+   - Confirme se não há listeners genéricos
+   - Teste isoladamente
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ Modal do WhatsApp funciona normalmente
+- ✅ Modal de upsell aparece após WhatsApp fechado
+- ✅ Não há conflitos entre modais
+- ✅ Upsell não reabre múltiplas vezes
+- ✅ Seletor de quantidade funcionando
+- ✅ Processamento funcionando
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Teste o fluxo completo na página de compra
+2. Verifique se não há conflitos
+3. Confirme se upsell não reabre
+4. Teste múltiplas vezes
+5. Reporte resultado
+
+🎉 MODAIS CORRIGIDOS!
+
+O sistema agora tem controle completo sobre os modais sem conflitos!

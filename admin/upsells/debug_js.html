@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug JavaScript Upsell</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        #console-output { background: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Debug do Sistema de Upsell</h1>
+    
+    <div class="debug-section info">
+        <h2>1. Teste da API de Configuração</h2>
+        <button onclick="testAPI()">Testar API</button>
+        <div id="api-result"></div>
+    </div>
+    
+    <div class="debug-section info">
+        <h2>2. Teste de Extração de Dados</h2>
+        <button onclick="testDataExtraction()">Testar Extração</button>
+        <div id="extraction-result"></div>
+    </div>
+    
+    <div class="debug-section info">
+        <h2>3. Teste de Cálculo de Oferta</h2>
+        <button onclick="testOfferCalculation()">Testar Cálculo</button>
+        <div id="calculation-result"></div>
+    </div>
+    
+    <div class="debug-section info">
+        <h2>4. Teste de Modal</h2>
+        <button onclick="testModal()">Testar Modal</button>
+        <div id="modal-result"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Console Output</h2>
+        <div id="console-output"></div>
+    </div>
+
+    <script>
+        // Captura logs do console
+        const originalLog = console.log;
+        const originalError = console.error;
+        const consoleOutput = document.getElementById('console-output');
+        
+        function addToConsole(message, type = 'log') {
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.textContent += `[${timestamp}] ${type.toUpperCase()}: ${message}\n`;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole(args.join(' '), 'log');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole(args.join(' '), 'error');
+        };
+
+        async function testAPI() {
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = '<p>Testando API...</p>';
+            
+            try {
+                const response = await fetch('/api/upsell-config.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            <h3>✅ API funcionando!</h3>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="error">
+                            <h3>❌ Erro na API</h3>
+                            <p>${data.message}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h3>❌ Erro de conexão</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function testDataExtraction() {
+            const resultDiv = document.getElementById('extraction-result');
+            
+            // Simula dados de uma página de compra
+            const mockData = {
+                currentQuantity: 50,
+                currentPrice: 100.00,
+                productName: 'Produto Teste',
+                productId: '1'
+            };
+            
+            resultDiv.innerHTML = `
+                <div class="success">
+                    <h3>✅ Dados simulados:</h3>
+                    <pre>${JSON.stringify(mockData, null, 2)}</pre>
+                </div>
+            `;
+        }
+
+        function testOfferCalculation() {
+            const resultDiv = document.getElementById('calculation-result');
+            
+            const config = {
+                abandonment_rules: [
+                    {min_qty: 50, discount: 20},
+                    {min_qty: 100, discount: 30},
+                    {min_qty: 200, discount: 40}
+                ]
+            };
+            
+            const currentQuantity = 50;
+            const currentPrice = 100;
+            
+            // Simula cálculo de oferta
+            const rules = config.abandonment_rules;
+            let bestOffer = null;
+            let maxDiscount = 0;
+
+            rules.forEach(rule => {
+                if (currentQuantity >= rule.min_qty && rule.discount > maxDiscount) {
+                    maxDiscount = rule.discount;
+                    bestOffer = rule;
+                }
+            });
+
+            if (bestOffer) {
+                const additionalQuantity = Math.max(50, currentQuantity);
+                const discountPercent = bestOffer.discount;
+                const originalPrice = currentPrice / currentQuantity;
+                const discountedPrice = originalPrice * (1 - discountPercent / 100);
+                const totalNewPrice = discountedPrice * additionalQuantity;
+
+                const offer = {
+                    additionalQuantity,
+                    discountPercent,
+                    originalPrice,
+                    discountedPrice,
+                    totalNewPrice
+                };
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h3>✅ Oferta calculada:</h3>
+                        <pre>${JSON.stringify(offer, null, 2)}</pre>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h3>❌ Nenhuma oferta disponível</h3>
+                    </div>
+                `;
+            }
+        }
+
+        function testModal() {
+            const resultDiv = document.getElementById('modal-result');
+            
+            // Simula criação do modal
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.7);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 10000;
+            `;
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background-color: #fff;
+                padding: 20px;
+                border-radius: 10px;
+                text-align: center;
+                max-width: 400px;
+            `;
+            
+            modalContent.innerHTML = `
+                <h3>Teste de Modal</h3>
+                <p>Este é um teste do modal de upsell</p>
+                <button onclick="this.closest('.modal').remove()">Fechar</button>
+            `;
+            
+            modal.className = 'modal';
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            
+            resultDiv.innerHTML = `
+                <div class="success">
+                    <h3>✅ Modal criado com sucesso!</h3>
+                    <p>Modal de teste exibido na tela</p>
+                </div>
+            `;
+        }
+
+        // Teste automático ao carregar
+        window.addEventListener('load', () => {
+            console.log('Página de debug carregada');
+            testAPI();
+        });
+    </script>
+</body>
+</html>

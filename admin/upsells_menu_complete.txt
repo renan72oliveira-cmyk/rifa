@@ -1,0 +1,71 @@
+INSTRUÇÕES COMPLETAS PARA ADICIONAR O MENU DE UPSELLS
+
+✅ JÁ FEITO:
+- Título da página adicionado no switch case
+- Sistema de roteamento configurado
+- Arquivos de upsells criados
+
+📋 O QUE VOCÊ PRECISA FAZER:
+
+1. ABRIR: admin/inc/header.php
+
+2. ENCONTRAR a seção do menu desktop (por volta da linha 277-289):
+   Procure por:
+   <li class="relative px-6 py-3">
+     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+       href="./?page=system_info">
+       <i class="fa-duotone w-6 fa-gear text-lg "></i>
+       <span class="ml-4">Configuração</span>
+     </a>
+   </li>
+
+3. ADICIONAR ANTES dessa seção:
+   <li class="relative px-6 py-3">
+     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+       href="./?page=upsells">
+       <i class="fa-duotone w-6 fa-chart-line text-lg"></i>
+       <span class="ml-4">Upsells</span>
+     </a>
+   </li>
+
+4. ENCONTRAR a seção do menu mobile (por volta da linha 576-588):
+   Procure por:
+   <li class="relative px-6 py-3">
+     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+       href="./?page=system_info">
+       <i class="fa-duotone w-6 fa-gear text-lg mr-4"></i>
+       <span>Configuração</span>
+     </a>
+   </li>
+
+5. ADICIONAR ANTES dessa seção:
+   <li class="relative px-6 py-3">
+     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+       href="./?page=upsells">
+       <i class="fa-duotone w-6 fa-chart-line text-lg mr-4"></i>
+       <span>Upsells</span>
+     </a>
+   </li>
+
+6. SALVAR o arquivo
+
+7. TESTAR acessando: https://seusite.com/admin/?page=upsells
+
+🎯 RESULTADO ESPERADO:
+- Botão "Upsells" aparecerá no menu do admin
+- Ícone: fa-chart-line (gráfico de linha)
+- Funciona tanto no desktop quanto mobile
+- Segue a mesma lógica dos outros botões como affiliates
+
+📁 ARQUIVOS JÁ CRIADOS:
+- admin/upsells/index.php (lista de upsells)
+- admin/upsells/create_upsell.php (criar upsell)
+- admin/upsells/edit_upsell.php (editar upsell)
+- admin/upsells/stats.php (estatísticas)
+- admin/upsells/create_table.sql (SQL para criar tabelas)
+- admin/upsells.php (redirecionamento)
+
+🚀 PRÓXIMOS PASSOS:
+1. Executar o SQL para criar as tabelas
+2. Configurar os upsells no painel
+3. Configurar o cron job para processamento automático

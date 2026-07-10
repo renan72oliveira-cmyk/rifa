@@ -1,0 +1,45 @@
+🔧 TESTE IMEDIATO - SOLUÇÃO RÁPIDA
+
+Se a página ainda está vazia, teste estes links diretamente:
+
+📋 TESTES:
+
+1. **Teste básico:**
+   https://seusite.com/admin/upsells/debug.php
+   
+2. **Página completa:**
+   https://seusite.com/admin/upsells/index_basic.php
+   
+3. **Página principal:**
+   https://seusite.com/admin/?page=upsells
+
+🚀 SOLUÇÕES:
+
+**Se debug.php funcionar mas index.php não:**
+- O problema é com o roteamento do admin
+- Use: https://seusite.com/admin/upsells/index_basic.php
+
+**Se nenhum funcionar:**
+- Verifique se os arquivos estão na pasta correta
+- Verifique permissões da pasta admin/upsells/
+
+**Se debug.php mostrar erro:**
+- Problema com PHP ou servidor
+- Verifique logs de erro do servidor
+
+📁 ARQUIVOS CRIADOS:
+- admin/upsells/index.php (página principal)
+- admin/upsells/debug.php (teste básico)
+- admin/upsells/index_basic.php (versão sem dependências)
+- admin/upsells/test.php (teste de banco)
+- admin/upsells/EXECUTAR_SQL.txt (comandos SQL)
+
+✅ RESULTADO ESPERADO:
+Qualquer um dos links acima deve mostrar uma página com:
+- Título "Gerenciar Upsells"
+- Cards coloridos explicando os tipos de upsell
+- Botões para criar upsells
+- Estatísticas em cards coloridos
+
+🎯 PRÓXIMO PASSO:
+Após confirmar que a página carrega, execute o SQL do arquivo EXECUTAR_SQL.txt

@@ -1,0 +1,165 @@
+🔧 MODAL DE DESISTÊNCIA CORRIGIDO!
+
+❌ PROBLEMA IDENTIFICADO:
+- Modal de desistência parou de aparecer
+- Detecção de saída da página não funcionando
+- Falta de múltiplos métodos de detecção
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 Detecção Melhorada (assets/js/upsell-fixed.js):
+   - Múltiplos eventos de mouse (mouseleave, mouseout)
+   - Detecção de tecla ESC
+   - Detecção de fechamento de página (beforeunload)
+   - Timer de inatividade (30 segundos)
+   - Monitoramento de atividade do usuário
+
+2. 🧪 Botão de Teste Adicionado:
+   - Botão temporário no canto superior direito
+   - Permite testar modal manualmente
+   - Remove automaticamente após 30 segundos
+   - Logs detalhados no console
+
+📋 MÉTODOS DE DETECÇÃO IMPLEMENTADOS:
+
+1. 🖱️ **Eventos de Mouse:**
+   - `mouseleave`: Mouse sai da janela
+   - `mouseout`: Mouse sai de elementos
+   - Verifica se `e.clientY <= 0` (movimento para cima)
+
+2. ⌨️ **Eventos de Teclado:**
+   - `keydown`: Detecta tecla ESC
+   - Funciona independente de outros eventos
+
+3. 🚪 **Eventos de Navegação:**
+   - `beforeunload`: Tentativa de fechar aba/janela
+   - Detecta quando usuário tenta sair
+
+4. ⏰ **Timer de Inatividade:**
+   - 30 segundos sem atividade
+   - Monitora: mousedown, mousemove, keypress, scroll, touchstart
+   - Reseta timer a cada atividade
+
+5. 🧪 **Teste Manual:**
+   - Botão "🧪 Testar Modal Desistência"
+   - Aparece no canto superior direito
+   - Permite testar sem sair da página
+
+📋 COMO TESTAR:
+
+1. 🔍 **Acesse a página de compra:**
+   ```
+   https://tropicapremios.site/compra/b15e79a8e01b385c5fc567f859c073ec
+   ```
+
+2. 🧪 **Teste Manual (Mais Fácil):**
+   - Procure o botão "🧪 Testar Modal Desistência" no canto superior direito
+   - Clique no botão
+   - Modal de desistência deve aparecer
+
+3. 🖱️ **Teste de Saída de Mouse:**
+   - Mova o mouse rapidamente para fora da janela (para cima)
+   - Modal de desistência deve aparecer
+
+4. ⌨️ **Teste de Tecla ESC:**
+   - Pressione a tecla ESC
+   - Modal de desistência deve aparecer
+
+5. ⏰ **Teste de Inatividade:**
+   - Pare de interagir com a página por 30 segundos
+   - Modal de desistência deve aparecer automaticamente
+
+6. 🚪 **Teste de Fechamento:**
+   - Tente fechar a aba/janela (Ctrl+W ou X)
+   - Modal de desistência deve aparecer
+
+📊 LOGS ESPERADOS:
+
+```
+Upsell: Página de compra detectada, iniciando monitoramento...
+Upsell: Monitorando saída da página...
+Upsell: Teste manual do modal de desistência
+Upsell: Exibindo upsell abandonment...
+Upsell: Dados extraídos: {quantity: 190, price: 13.30, product: "Produto X", productId: "1"}
+Upsell: Buscando configurações para abandonment
+```
+
+**OU:**
+
+```
+Upsell: Intenção de saída detectada (mouseleave)
+Upsell: Exibindo upsell abandonment...
+```
+
+**OU:**
+
+```
+Upsell: Tecla ESC pressionada
+Upsell: Exibindo upsell abandonment...
+```
+
+**OU:**
+
+```
+Upsell: Inatividade detectada
+Upsell: Exibindo upsell abandonment...
+```
+
+🚨 SE AINDA NÃO FUNCIONAR:
+
+1. ❌ **Verifique se é página de compra:**
+   - URL deve conter `/compra/`
+   - Console deve mostrar "Página de compra detectada"
+
+2. ❌ **Verifique se botão de teste aparece:**
+   - Deve aparecer no canto superior direito
+   - Se não aparecer, há problema na inicialização
+
+3. ❌ **Verifique logs no console:**
+   - Deve mostrar "Monitorando saída da página"
+   - Deve mostrar eventos detectados
+
+4. ❌ **Teste eventos manualmente:**
+   - Pressione ESC
+   - Mova mouse para fora da janela
+   - Aguarde 30 segundos
+
+🔧 SOLUÇÕES:
+
+1. 🗄️ **Se botão não aparece:**
+   - Verifique se script está carregando
+   - Verifique se é página de compra
+   - Verifique console para erros
+
+2. 🔍 **Se eventos não funcionam:**
+   - Verifique se não há outros scripts interferindo
+   - Teste em navegador diferente
+   - Verifique se JavaScript está habilitado
+
+3. 🛠️ **Se modal não aparece:**
+   - Verifique se `upsellShown` não está bloqueando
+   - Verifique se configurações existem
+   - Verifique se dados são extraídos
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ Botão de teste aparece no canto superior direito
+- ✅ Modal de desistência aparece ao clicar no botão
+- ✅ Modal aparece ao mover mouse para fora da janela
+- ✅ Modal aparece ao pressionar ESC
+- ✅ Modal aparece após 30 segundos de inatividade
+- ✅ Modal aparece ao tentar fechar a página
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Acesse a página de compra
+2. Procure o botão de teste no canto superior direito
+3. Clique no botão para testar
+4. Teste outros métodos de detecção
+5. Verifique logs no console
+6. Reporte resultado
+
+🎉 MODAL DE DESISTÊNCIA CORRIGIDO!
+
+Agora o modal de desistência deve aparecer com múltiplos métodos de detecção!

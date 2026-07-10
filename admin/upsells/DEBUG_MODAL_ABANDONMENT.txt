@@ -1,0 +1,162 @@
+🔧 DEBUG MODAL DE ABANDONMENT!
+
+❌ PROBLEMA IDENTIFICADO:
+- Modal de abandonment não está aparecendo
+- Detecção está funcionando (logs mostram "Intenção de saída detectada")
+- Dados são extraídos corretamente
+- Configurações são buscadas
+- Mas modal não aparece
+
+✅ LOGS ADICIONADOS:
+
+1. 🎯 Logs na função `showUpsell`:
+   - Tipo de upsell sendo chamado
+   - Status de `upsellShown`
+   - Configurações recebidas da API
+   - Oferta calculada
+   - Status de exibição do modal
+
+2. 🎯 Logs na função `calculateUpsellOffer`:
+   - Quantidade atual e preço
+   - Regras encontradas para o tipo
+   - Verificação de cada regra
+   - Melhor oferta calculada
+
+📋 COMO TESTAR:
+
+1. **🔍 Acesse a página de compra:**
+   ```
+   https://tropicapremios.site/compra/d3ddfb262a3f94788bd6eeead9084c27
+   ```
+
+2. **🖱️ Teste a detecção de saída:**
+   - Mova o mouse rapidamente para fora da janela (para cima)
+   - OU pressione a tecla ESC
+   - OU aguarde 30 segundos de inatividade
+
+3. **📊 Verifique os logs no console:**
+   - Deve mostrar "Intenção de saída detectada"
+   - Deve mostrar "showUpsell chamado para tipo: abandonment"
+   - Deve mostrar "upsellShown: false"
+   - Deve mostrar "Buscando configurações para abandonment"
+   - Deve mostrar "Configurações recebidas: {...}"
+   - Deve mostrar "Calculando oferta para tipo: abandonment"
+   - Deve mostrar "currentQuantity: 190"
+   - Deve mostrar "currentPrice: 0.07"
+   - Deve mostrar "Regras encontradas para abandonment: [...]"
+   - Deve mostrar "Verificando regra: {...}"
+   - Deve mostrar "Nova melhor oferta: {...}"
+   - Deve mostrar "Melhor oferta final: {...}"
+   - Deve mostrar "Exibindo modal..."
+   - Deve mostrar "Modal exibido com sucesso"
+
+📊 LOGS ESPERADOS:
+
+**Cenário 1 - Detecção de Saída:**
+```
+Upsell: Intenção de saída detectada
+Upsell: showUpsell chamado para tipo: abandonment
+Upsell: upsellShown: false
+Upsell: Buscando configurações para abandonment
+Upsell: Configurações recebidas: {success: true, abandonment_rules: [...], post_purchase_rules: [...]}
+Upsell: Calculando oferta para tipo: abandonment
+Upsell: currentQuantity: 190
+Upsell: currentPrice: 0.07
+Upsell: Regras encontradas para abandonment: [{min_quantity: 50, additional_quantity: 100, discount_percent: 20}, ...]
+Upsell: Verificando regra: {min_quantity: 50, additional_quantity: 100, discount_percent: 20}
+Upsell: currentQuantity >= rule.min_quantity? true
+Upsell: rule.discount_percent > maxDiscount? true
+Upsell: Nova melhor oferta: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 0.056, totalNewPrice: 5.6}
+Upsell: Melhor oferta final: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 0.056, totalNewPrice: 5.6}
+Upsell: Exibindo modal...
+Upsell: Modal exibido com sucesso
+```
+
+**Cenário 2 - Nenhuma Oferta Disponível:**
+```
+Upsell: Intenção de saída detectada
+Upsell: showUpsell chamado para tipo: abandonment
+Upsell: upsellShown: false
+Upsell: Buscando configurações para abandonment
+Upsell: Configurações recebidas: {success: true, abandonment_rules: [...], post_purchase_rules: [...]}
+Upsell: Calculando oferta para tipo: abandonment
+Upsell: currentQuantity: 190
+Upsell: currentPrice: 0.07
+Upsell: Regras encontradas para abandonment: []
+Upsell: Nenhuma regra encontrada para abandonment
+Upsell: Nenhuma oferta disponível
+```
+
+🚨 POSSÍVEIS PROBLEMAS:
+
+1. **❌ Configurações não carregam:**
+   - Log: "Erro ao carregar configurações"
+   - Verificar se `/api/upsell-config.php` existe
+   - Verificar se banco de dados tem dados
+
+2. **❌ Nenhuma regra encontrada:**
+   - Log: "Nenhuma regra encontrada para abandonment"
+   - Verificar se `abandonment_rules` existem na resposta
+   - Verificar se regras estão configuradas
+
+3. **❌ Quantidade não atende critérios:**
+   - Log: "currentQuantity >= rule.min_quantity? false"
+   - Verificar se quantidade atual atende `min_quantity`
+   - Verificar se regras estão corretas
+
+4. **❌ Modal não é exibido:**
+   - Log: "Exibindo modal..." mas não "Modal exibido com sucesso"
+   - Verificar se `displayUpsellModal` tem erro
+   - Verificar se CSS está correto
+
+5. **❌ Modal é exibido mas não visível:**
+   - Log: "Modal exibido com sucesso" mas modal não aparece
+   - Verificar se z-index está correto
+   - Verificar se modal está sendo criado no DOM
+
+🔧 SOLUÇÕES:
+
+1. **🗄️ Se configurações não carregam:**
+   - Verificar se `/api/upsell-config.php` existe
+   - Verificar se banco de dados tem dados
+   - Verificar se API retorna `success: true`
+
+2. **📋 Se nenhuma regra encontrada:**
+   - Verificar se `abandonment_rules` existem
+   - Verificar se regras estão configuradas no admin
+   - Verificar se tipo está correto
+
+3. **🔢 Se quantidade não atende:**
+   - Verificar se `currentQuantity` está correto
+   - Verificar se `min_quantity` das regras está correto
+   - Ajustar regras se necessário
+
+4. **🎭 Se modal não é exibido:**
+   - Verificar se `displayUpsellModal` tem erro
+   - Verificar se CSS está correto
+   - Verificar se modal está sendo criado
+
+5. **👁️ Se modal não é visível:**
+   - Verificar se z-index está correto
+   - Verificar se modal está sendo criado no DOM
+   - Verificar se CSS está correto
+
+🎯 RESULTADO ESPERADO:
+
+Após os logs detalhados:
+- ✅ Logs mostram cada etapa do processo
+- ✅ Identifica exatamente onde está o problema
+- ✅ Permite corrigir o problema específico
+- ✅ Modal de abandonment aparece corretamente
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Acesse a página de compra
+2. Teste a detecção de saída
+3. Verifique os logs detalhados no console
+4. Identifique onde está o problema
+5. Reporte os logs para correção
+
+🎉 DEBUG MODAL DE ABANDONMENT!
+
+Agora os logs detalhados vão mostrar exatamente onde está o problema!

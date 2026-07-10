@@ -1,0 +1,160 @@
+🔧 TESTE PARA IDENTIFICAR ARQUIVO CORRETO!
+
+❌ PROBLEMA IDENTIFICADO:
+- JavaScript chama `/api/upsell-system.php`
+- Mas o erro mostra que está chamando `/api/upsell-test.php`
+- Pode ser redirecionamento ou cache
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 Arquivo upsell-system.php Corrigido:
+   - Captura todos os erros
+   - Sempre retorna JSON válido
+   - Inclui logs detalhados
+
+2. 🎯 Arquivo de Teste Criado:
+   - `api/test-which-file.php` - Para identificar qual arquivo está sendo chamado
+   - `api/upsell-system.php` - API principal corrigida
+
+3. 🎯 JavaScript Temporariamente Modificado:
+   - Mudança: `fetch('/api/test-which-file.php')`
+   - Para testar qual arquivo está sendo chamado
+
+📋 COMO TESTAR:
+
+1. **🔍 Teste do Modal:**
+   ```
+   https://tropicapremios.site/compra/d3ddfb262a3f94788bd6eeead9084c27
+   ```
+   - Abra a página de compra
+   - Teste o modal de upsell
+   - Verifique qual arquivo está sendo chamado
+
+2. **🔍 Teste Direto:**
+   ```
+   https://tropicapremios.site/api/test-which-file.php
+   ```
+   - Deve retornar JSON válido
+   - Deve mostrar informações do servidor
+
+3. **🔍 Teste da API Principal:**
+   ```
+   https://tropicapremios.site/api/upsell-system.php
+   ```
+   - Deve retornar JSON válido
+   - Deve mostrar erro de dados obrigatórios
+
+📊 RESULTADOS ESPERADOS:
+
+**Cenário 1 - Arquivo de Teste Chamado:**
+```
+=== RESPOSTA RECEBIDA ===
+Status: 200
+Status Text: OK
+OK: true
+
+Resposta da API: {
+  "success": true,
+  "message": "Arquivo test-which-file.php foi chamado",
+  "debug": {
+    "request_uri": "/api/test-which-file.php",
+    "script_name": "/api/test-which-file.php",
+    "php_self": "/api/test-which-file.php",
+    "http_host": "tropicapremios.site",
+    "server_name": "tropicapremios.site",
+    "timestamp": "2024-01-01 12:00:00"
+  }
+}
+```
+
+**Cenário 2 - API Principal Chamada:**
+```
+=== RESPOSTA RECEBIDA ===
+Status: 200
+Status Text: OK
+OK: true
+
+Resposta da API: {
+  "success": false,
+  "message": "Erro: Dados obrigatórios não fornecidos",
+  "debug": {
+    "error": "Dados obrigatórios não fornecidos",
+    "file": "/path/to/upsell-system.php",
+    "line": [NÚMERO DA LINHA],
+    "trace": "[STACK TRACE]",
+    "output": "[OUTPUT COMPLETO]"
+  }
+}
+```
+
+**Cenário 3 - Arquivo Errado Chamado:**
+```
+=== RESPOSTA RECEBIDA ===
+Status: 500
+Status Text: 
+OK: false
+
+Conteúdo da resposta de erro: Iniciando teste...
+Teste 1: Verificando arquivos...
+✅ ../initialize.php existe
+✅ ../classes/DBConnection.php existe
+✅ ../settings.php existe
+
+Teste 2: Incluindo arquivos...
+✅ initialize.php incluído
+✅ DBConnection.php incluído
+```
+
+🎯 RESULTADO ESPERADO:
+
+Após o teste:
+- ✅ Identificar qual arquivo está sendo chamado
+- ✅ Verificar se há redirecionamento
+- ✅ Confirmar se JavaScript está correto
+- ✅ Resolver problema de arquivo incorreto
+
+🚨 SE AINDA NÃO FUNCIONAR:
+
+1. **❌ Se ainda chama upsell-test.php:**
+   - Verificar se há redirecionamento no servidor
+   - Verificar se há cache do navegador
+   - Verificar se há .htaccess com redirecionamento
+
+2. **❌ Se chama arquivo correto mas dá erro:**
+   - Verificar se upsell-system.php está correto
+   - Verificar se não há erros de sintaxe
+   - Verificar se não há problemas de permissão
+
+3. **❌ Se não retorna JSON válido:**
+   - Verificar se headers estão corretos
+   - Verificar se não há output antes do JSON
+   - Verificar se não há erros de sintaxe
+
+🔧 SOLUÇÕES:
+
+1. **🗄️ Se há redirecionamento:**
+   - Verificar .htaccess
+   - Verificar configuração do servidor
+   - Verificar se há cache
+
+2. **📋 Se JavaScript está incorreto:**
+   - Verificar se arquivo foi salvo
+   - Verificar se não há cache
+   - Verificar se não há outros arquivos
+
+3. **🎭 Se API tem erro:**
+   - Verificar se arquivo foi salvo
+   - Verificar se não há erros de sintaxe
+   - Verificar se não há problemas de permissão
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Teste o modal na página de compra
+2. Verifique qual arquivo está sendo chamado
+3. Identifique se há redirecionamento
+4. Corrija o problema identificado
+5. Restaure o JavaScript para chamar upsell-system.php
+
+🎉 TESTE PARA IDENTIFICAR ARQUIVO CORRETO!
+
+Agora podemos identificar qual arquivo está sendo chamado!

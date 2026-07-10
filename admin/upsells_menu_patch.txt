@@ -1,0 +1,28 @@
+INSTRUÇÕES PARA ADICIONAR O MENU DE UPSELLS
+
+1. Abra o arquivo: admin/inc/header.php
+
+2. Encontre a seção do menu (por volta da linha 277-289) onde está:
+   <li class="relative px-6 py-3">
+     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+       href="./?page=system_info">
+       <i class="fa-duotone w-6 fa-gear text-lg "></i>
+       <span class="ml-4">Configuração</span>
+     </a>
+   </li>
+
+3. ADICIONE ANTES dessa seção o seguinte código:
+
+   <li class="relative px-6 py-3">
+     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+       href="./?page=upsells">
+       <i class="fa-duotone w-6 fa-chart-line text-lg"></i>
+       <span class="ml-4">Upsells</span>
+     </a>
+   </li>
+
+4. Salve o arquivo
+
+5. Acesse: https://seusite.com/admin/?page=upsells
+
+O sistema já está configurado para funcionar com essa URL!

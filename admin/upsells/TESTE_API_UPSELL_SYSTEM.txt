@@ -1,0 +1,210 @@
+🔧 TESTE PARA API UPSELL-SYSTEM.PHP!
+
+❌ PROBLEMA IDENTIFICADO:
+- Modal funciona corretamente (valores corretos)
+- Erro 500 na API upsell-system.php
+- Resposta não é JSON válido
+- Precisamos identificar o problema específico
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 JavaScript Corrigido (assets/js/upsell-fixed.js):
+   - Mudança: `fetch('/api/upsell-test.php')`
+   - Para: `fetch('/api/upsell-system.php')`
+   - Agora chama a API correta
+
+2. 🎯 Teste Específico Criado (api/test-upsell-system.php):
+   - Testa especificamente a API upsell-system.php
+   - Simula dados POST reais
+   - Verifica todas as dependências
+
+📋 COMO TESTAR:
+
+1. **🔍 Teste da API (Recomendado):**
+   ```
+   https://tropicapremios.site/api/test-upsell-system.php
+   ```
+   - Abra no navegador
+   - Deve mostrar teste detalhado da API
+   - Identifica problemas específicos
+
+2. **🔍 Teste do Modal:**
+   ```
+   https://tropicapremios.site/compra/d3ddfb262a3f94788bd6eeead9084c27
+   ```
+   - Abra a página de compra
+   - Teste o modal de upsell
+   - Verifique se agora chama a API correta
+
+📊 RESULTADOS ESPERADOS:
+
+**Cenário 1 - API Funcionando:**
+```
+=== TESTE UPSELL-SYSTEM.PHP ===
+1. Dados POST simulados:
+product_id: 175
+quantity: 100
+discount: 30
+original_quantity: 190
+upsell_type: post_purchase
+
+2. Incluindo arquivos...
+✅ initialize.php incluído
+✅ DBConnection.php incluído
+✅ settings.php incluído
+
+3. Verificando constantes...
+DB_SERVER: localhost
+DB_USERNAME: root
+DB_NAME: tropicapremios
+
+4. Conectando ao banco...
+✅ Conexão estabelecida
+
+5. Verificando login...
+Customer ID: 1
+
+6. Verificando produto...
+✅ Produto encontrado: ESPECIAL 210K NO PIX PARA OS TOP COMPRADORES!!
+Preço: R$ 0.07
+
+7. Verificando tabelas...
+✅ Tabela cart_list existe
+✅ Tabela order_list existe
+✅ Tabela order_items existe
+
+✅ TODOS OS TESTES PASSARAM!
+A API upsell-system.php deve funcionar corretamente.
+```
+
+**Cenário 2 - Erro na API:**
+```
+=== TESTE UPSELL-SYSTEM.PHP ===
+1. Dados POST simulados:
+product_id: 175
+quantity: 100
+discount: 30
+original_quantity: 190
+upsell_type: post_purchase
+
+2. Incluindo arquivos...
+✅ initialize.php incluído
+✅ DBConnection.php incluído
+✅ settings.php incluído
+
+3. Verificando constantes...
+DB_SERVER: localhost
+DB_USERNAME: root
+DB_NAME: tropicapremios
+
+4. Conectando ao banco...
+✅ Conexão estabelecida
+
+5. Verificando login...
+❌ $_settings não está disponível
+
+❌ ERRO DETECTADO:
+Mensagem: $_settings não está disponível
+Arquivo: /path/to/test-upsell-system.php
+Linha: [NÚMERO DA LINHA]
+Trace: [STACK TRACE]
+Output: [OUTPUT COMPLETO]
+```
+
+**Cenário 3 - Modal Funcionando:**
+```
+=== INICIANDO PROCESSAMENTO DE UPSELL ===
+Dados do upsell: {additionalQuantity: 100, discountPercent: 30, discountedPrice: 0.049, totalNewPrice: 4.9}
+Tipo: post_purchase
+Product ID: 175
+Current Quantity: 190
+
+=== DADOS ENVIADOS PARA API ===
+product_id: 175
+quantity: 100
+discount: 30
+original_quantity: 190
+upsell_type: post_purchase
+
+=== RESPOSTA RECEBIDA ===
+Status: 200
+Status Text: OK
+OK: true
+
+Resposta da API: {success: true, message: "Pedido criado com sucesso", order_token: "abc123", redirect_url: "/compra/abc123"}
+```
+
+🚨 POSSÍVEIS PROBLEMAS:
+
+1. **❌ Erro na Inclusão de Arquivos:**
+   - initialize.php não encontrado
+   - DBConnection.php não encontrado
+   - settings.php não encontrado
+
+2. **❌ Erro na Conexão:**
+   - Credenciais incorretas
+   - Servidor não disponível
+   - Banco não existe
+
+3. **❌ Erro no Login:**
+   - $_settings não disponível
+   - Usuário não logado
+   - Sessão não iniciada
+
+4. **❌ Erro no Produto:**
+   - Produto não encontrado
+   - ID inválido
+   - Produto inativo
+
+5. **❌ Erro nas Tabelas:**
+   - Tabelas não existem
+   - Permissões incorretas
+   - Estrutura incorreta
+
+🔧 SOLUÇÕES:
+
+1. **🗄️ Se erro na inclusão:**
+   - Verificar se arquivos existem
+   - Verificar caminhos corretos
+   - Verificar permissões
+
+2. **🔌 Se erro na conexão:**
+   - Verificar credenciais
+   - Verificar servidor
+   - Verificar banco
+
+3. **👤 Se erro no login:**
+   - Verificar se $_settings está disponível
+   - Verificar se usuário está logado
+   - Verificar se sessão está iniciada
+
+4. **📦 Se erro no produto:**
+   - Verificar se produto existe
+   - Verificar se ID é válido
+   - Verificar se produto está ativo
+
+5. **🗃️ Se erro nas tabelas:**
+   - Verificar se tabelas existem
+   - Verificar permissões
+   - Verificar estrutura
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Acesse `https://tropicapremios.site/api/test-upsell-system.php`
+2. Verifique o resultado no navegador
+3. Identifique onde está o erro
+4. Corrija o problema específico
+5. Teste o modal novamente
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ API upsell-system.php funciona corretamente
+- ✅ Modal chama a API correta
+- ✅ Resposta é JSON válido
+- ✅ Pedido é criado com sucesso
+- ✅ Redirecionamento funciona
+
+🎉 TESTE PARA API UPSELL-SYSTEM.PHP!
+
+Agora podemos identificar e corrigir o problema da API!

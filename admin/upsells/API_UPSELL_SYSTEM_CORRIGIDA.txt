@@ -1,0 +1,217 @@
+🔧 API UPSELL-SYSTEM.PHP CORRIGIDA!
+
+❌ PROBLEMA IDENTIFICADO:
+- API upsell-system.php retornava erro 500
+- Resposta não era JSON válido
+- Erro não era capturado e retornado
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 Captura de Erro Completa (api/upsell-system.php):
+   - Captura todos os erros (Exception e Throwable)
+   - Buffer de saída para capturar erros
+   - Sempre retorna JSON válido
+   - Inclui detalhes completos do erro
+
+2. 🎯 Tratamento de Erro Detalhado:
+   - Captura erro, arquivo, linha e trace
+   - Captura output completo
+   - Logs detalhados no servidor
+   - Resposta JSON estruturada
+
+📋 CORREÇÕES IMPLEMENTADAS:
+
+**Antes (Problema):**
+```php
+} catch (Exception $e) {
+    error_log('Upsell System API Error: ' . $e->getMessage());
+    $response['message'] = $e->getMessage();
+}
+// Retornava erro 500 sem JSON válido
+```
+
+**Depois (Correto):**
+```php
+} catch (Exception $e) {
+    $error_output = ob_get_clean();
+    error_log('Upsell System API Error: ' . $e->getMessage());
+    error_log('Upsell System API Error Output: ' . $error_output);
+    
+    $response = [
+        'success' => false,
+        'message' => 'Erro: ' . $e->getMessage(),
+        'debug' => [
+            'error' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+            'trace' => $e->getTraceAsString(),
+            'output' => $error_output
+        ]
+    ];
+} catch (Throwable $e) {
+    // Captura até erros fatais
+}
+// Sempre retorna JSON válido
+```
+
+📋 COMO TESTAR:
+
+1. **🔍 Teste do Modal:**
+   ```
+   https://tropicapremios.site/compra/d3ddfb262a3f94788bd6eeead9084c27
+   ```
+   - Abra a página de compra
+   - Teste o modal de upsell
+   - Verifique se agora retorna JSON válido
+
+2. **🔍 Teste Direto da API:**
+   ```
+   https://tropicapremios.site/api/upsell-system.php
+   ```
+   - Abra no navegador
+   - Deve retornar JSON válido (mesmo com erro)
+
+📊 RESULTADOS ESPERADOS:
+
+**Cenário 1 - Modal Funcionando:**
+```
+=== INICIANDO PROCESSAMENTO DE UPSELL ===
+Dados do upsell: {additionalQuantity: 100, discountPercent: 30, discountedPrice: 0.049, totalNewPrice: 4.9}
+Tipo: post_purchase
+Product ID: 175
+Current Quantity: 190
+
+=== DADOS ENVIADOS PARA API ===
+product_id: 175
+quantity: 100
+discount: 30
+original_quantity: 190
+upsell_type: post_purchase
+
+=== RESPOSTA RECEBIDA ===
+Status: 200
+Status Text: OK
+OK: true
+
+Resposta da API: {success: true, message: "Pedido criado com sucesso", order_token: "abc123", redirect_url: "/compra/abc123"}
+```
+
+**Cenário 2 - Erro Capturado:**
+```
+=== INICIANDO PROCESSAMENTO DE UPSELL ===
+Dados do upsell: {additionalQuantity: 100, discountPercent: 30, discountedPrice: 0.049, totalNewPrice: 4.9}
+Tipo: post_purchase
+Product ID: 175
+Current Quantity: 190
+
+=== DADOS ENVIADOS PARA API ===
+product_id: 175
+quantity: 100
+discount: 30
+original_quantity: 190
+upsell_type: post_purchase
+
+=== RESPOSTA RECEBIDA ===
+Status: 200
+Status Text: OK
+OK: true
+
+Resposta da API: {
+  "success": false,
+  "message": "Erro: [ERRO ESPECÍFICO]",
+  "debug": {
+    "error": "[ERRO ESPECÍFICO]",
+    "file": "/path/to/file.php",
+    "line": [NÚMERO DA LINHA],
+    "trace": "[STACK TRACE COMPLETO]",
+    "output": "[OUTPUT COMPLETO]"
+  }
+}
+```
+
+**Cenário 3 - Erro Fatal Capturado:**
+```
+=== INICIANDO PROCESSAMENTO DE UPSELL ===
+Dados do upsell: {additionalQuantity: 100, discountPercent: 30, discountedPrice: 0.049, totalNewPrice: 4.9}
+Tipo: post_purchase
+Product ID: 175
+Current Quantity: 190
+
+=== DADOS ENVIADOS PARA API ===
+product_id: 175
+quantity: 100
+discount: 30
+original_quantity: 190
+upsell_type: post_purchase
+
+=== RESPOSTA RECEBIDA ===
+Status: 200
+Status Text: OK
+OK: true
+
+Resposta da API: {
+  "success": false,
+  "message": "Erro fatal: [ERRO FATAL]",
+  "debug": {
+    "error": "[ERRO FATAL]",
+    "file": "/path/to/file.php",
+    "line": [NÚMERO DA LINHA],
+    "trace": "[STACK TRACE COMPLETO]",
+    "output": "[OUTPUT COMPLETO]"
+  }
+}
+```
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ API sempre retorna JSON válido
+- ✅ Erros são capturados e retornados
+- ✅ Detalhes completos do erro são incluídos
+- ✅ Modal pode processar a resposta
+- ✅ Erro específico pode ser identificado
+
+🚨 SE AINDA NÃO FUNCIONAR:
+
+1. **❌ Verifique se resposta é JSON válido:**
+   - Deve retornar JSON válido
+   - NÃO deve retornar erro 500 sem JSON
+
+2. **❌ Verifique se erro é capturado:**
+   - Deve incluir campo "debug"
+   - Deve incluir erro, arquivo, linha e trace
+   - Deve incluir output completo
+
+3. **❌ Verifique se modal processa resposta:**
+   - Deve processar JSON válido
+   - Deve mostrar erro específico
+   - NÃO deve mostrar "Erro não é JSON válido"
+
+🔧 SOLUÇÕES:
+
+1. **🗄️ Se ainda retorna erro 500:**
+   - Verificar se arquivo foi salvo corretamente
+   - Verificar se servidor foi reiniciado
+   - Verificar se não há cache
+
+2. **📋 Se resposta não é JSON válido:**
+   - Verificar se headers estão corretos
+   - Verificar se não há output antes do JSON
+   - Verificar se não há erros de sintaxe
+
+3. **🎭 Se modal não processa:**
+   - Verificar se JavaScript está atualizado
+   - Verificar se não há cache do navegador
+   - Verificar se não há outros erros
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Teste o modal na página de compra
+2. Verifique se resposta é JSON válido
+3. Identifique o erro específico
+4. Reporte o erro completo
+5. Aplique a correção necessária
+
+🎉 API UPSELL-SYSTEM.PHP CORRIGIDA!
+
+Agora a API deve retornar JSON válido com detalhes do erro!

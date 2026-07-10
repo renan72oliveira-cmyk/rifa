@@ -1,0 +1,177 @@
+🔧 CAMPOS DAS REGRAS CORRIGIDOS!
+
+❌ PROBLEMA IDENTIFICADO:
+- Modal não aparecia mesmo com regras encontradas
+- Log mostrava: "currentQuantity >= rule.min_quantity? false"
+- Problema: JavaScript esperava `rule.min_quantity` mas regras vinham com `rule.min_qty`
+- Incompatibilidade entre campos do banco e JavaScript
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 Conversão de Campos na API (api/upsell-config.php):
+   - Função `convertRules` para converter campos
+   - `min_qty` → `min_quantity`
+   - `discount` → `discount_percent`
+   - `additional_quantity` mantido (com fallback para 100)
+
+2. 🎯 Compatibilidade Garantida:
+   - Suporta tanto campos antigos quanto novos
+   - Fallbacks para valores padrão
+   - Conversão automática das regras
+
+📋 CONVERSÃO DE CAMPOS:
+
+**Antes (Incompatível):**
+```json
+{
+  "abandonment_rules": [
+    {"min_qty": 50, "discount": 20},
+    {"min_qty": 100, "discount": 30},
+    {"min_qty": 200, "discount": 40}
+  ]
+}
+```
+
+**Depois (Compatível):**
+```json
+{
+  "abandonment_rules": [
+    {"min_quantity": 50, "additional_quantity": 100, "discount_percent": 20},
+    {"min_quantity": 100, "additional_quantity": 100, "discount_percent": 30},
+    {"min_quantity": 200, "additional_quantity": 100, "discount_percent": 40}
+  ]
+}
+```
+
+📋 FUNÇÃO DE CONVERSÃO:
+
+```php
+$convertRules = function($rules) {
+    if (!$rules) return [];
+    return array_map(function($rule) {
+        return [
+            'min_quantity' => $rule['min_qty'] ?? $rule['min_quantity'] ?? 0,
+            'additional_quantity' => $rule['additional_quantity'] ?? 100,
+            'discount_percent' => $rule['discount'] ?? $rule['discount_percent'] ?? 0
+        ];
+    }, $rules);
+};
+```
+
+📋 COMO TESTAR:
+
+1. **🔍 Acesse a página de compra:**
+   ```
+   https://tropicapremios.site/compra/d3ddfb262a3f94788bd6eeead9084c27
+   ```
+
+2. **🧪 Teste Manual:**
+   - Procure o botão "🧪 Testar Modal Desistência" no canto superior direito
+   - Clique no botão
+   - Modal de abandonment deve aparecer
+
+3. **🖱️ Teste de Saída de Mouse:**
+   - Mova o mouse rapidamente para fora da janela (para cima)
+   - Modal de abandonment deve aparecer
+
+4. **⌨️ Teste de Tecla ESC:**
+   - Pressione a tecla ESC
+   - Modal de abandonment deve aparecer
+
+📊 LOGS ESPERADOS AGORA:
+
+**Cenário 1 - Teste Manual:**
+```
+Upsell: Teste manual do modal de desistência
+Upsell: showUpsell chamado para tipo: abandonment
+Upsell: upsellShown: false
+Upsell: Buscando configurações para abandonment
+Upsell: Configurações recebidas: {success: true, config: {abandonment_rules: [...], post_purchase_rules: [...]}}
+Upsell: Calculando oferta para tipo: abandonment
+Upsell: currentQuantity: 190
+Upsell: currentPrice: 13.3
+Upsell: Regras encontradas para abandonment : [{min_quantity: 50, additional_quantity: 100, discount_percent: 20}, ...]
+Upsell: Verificando regra: {min_quantity: 50, additional_quantity: 100, discount_percent: 20}
+Upsell: currentQuantity >= rule.min_quantity? true
+Upsell: rule.discount_percent > maxDiscount? true
+Upsell: Nova melhor oferta: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 10.64, totalNewPrice: 1064}
+Upsell: Melhor oferta final: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 10.64, totalNewPrice: 1064}
+Upsell: Exibindo modal...
+Upsell: Modal exibido com sucesso
+```
+
+**Cenário 2 - Detecção de Saída:**
+```
+Upsell: Intenção de saída detectada
+Upsell: showUpsell chamado para tipo: abandonment
+Upsell: upsellShown: false
+Upsell: Buscando configurações para abandonment
+Upsell: Configurações recebidas: {success: true, config: {abandonment_rules: [...], post_purchase_rules: [...]}}
+Upsell: Calculando oferta para tipo: abandonment
+Upsell: currentQuantity: 190
+Upsell: currentPrice: 13.3
+Upsell: Regras encontradas para abandonment : [{min_quantity: 50, additional_quantity: 100, discount_percent: 20}, ...]
+Upsell: Verificando regra: {min_quantity: 50, additional_quantity: 100, discount_percent: 20}
+Upsell: currentQuantity >= rule.min_quantity? true
+Upsell: rule.discount_percent > maxDiscount? true
+Upsell: Nova melhor oferta: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 10.64, totalNewPrice: 1064}
+Upsell: Melhor oferta final: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 10.64, totalNewPrice: 1064}
+Upsell: Exibindo modal...
+Upsell: Modal exibido com sucesso
+```
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ Campos das regras são convertidos corretamente
+- ✅ `min_qty` → `min_quantity`
+- ✅ `discount` → `discount_percent`
+- ✅ `currentQuantity >= rule.min_quantity? true`
+- ✅ Oferta é calculada com sucesso
+- ✅ Modal de abandonment aparece
+- ✅ Logs mostram "Modal exibido com sucesso"
+
+🚨 SE AINDA NÃO FUNCIONAR:
+
+1. **❌ Verifique se campos são convertidos:**
+   - Log deve mostrar: "min_quantity: 50" (não "min_qty: 50")
+   - Log deve mostrar: "discount_percent: 20" (não "discount: 20")
+
+2. **❌ Verifique se quantidade atende:**
+   - Log deve mostrar: "currentQuantity >= rule.min_quantity? true"
+   - NÃO deve mostrar: "false"
+
+3. **❌ Verifique se oferta é calculada:**
+   - Log deve mostrar: "Melhor oferta final: {...}"
+   - NÃO deve mostrar: "null"
+
+🔧 SOLUÇÕES:
+
+1. **🗄️ Se campos não são convertidos:**
+   - Verificar se função `convertRules` está funcionando
+   - Verificar se banco de dados tem dados
+   - Verificar se JSON está sendo decodificado
+
+2. **🔢 Se quantidade não atende:**
+   - Verificar se `currentQuantity` está correto
+   - Verificar se `min_quantity` está correto
+   - Verificar se conversão está funcionando
+
+3. **🎭 Se modal não é exibido:**
+   - Verificar se `displayUpsellModal` tem erro
+   - Verificar se CSS está correto
+   - Verificar se modal está sendo criado
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Acesse a página de compra
+2. Teste o botão manual no canto superior direito
+3. Verifique os logs no console
+4. Confirme se campos são convertidos corretamente
+5. Confirme se modal aparece
+6. Teste outros métodos de detecção
+7. Reporte resultado
+
+🎉 CAMPOS DAS REGRAS CORRIGIDOS!
+
+Agora o modal de abandonment deve aparecer corretamente!

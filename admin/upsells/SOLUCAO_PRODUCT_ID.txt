@@ -1,0 +1,141 @@
+🔧 SOLUÇÃO PARA "PRODUTO NÃO ENCONTRADO"
+
+❌ PROBLEMA IDENTIFICADO:
+- Erro "Produto não encontrado" ao tentar criar pedido
+- Product ID não está sendo extraído corretamente da página
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 JavaScript Melhorado (assets/js/upsell-complete.js):
+   - Melhorada extração do product_id
+   - Adicionados logs detalhados
+   - Múltiplas formas de extrair o ID
+   - Busca por token da compra
+
+2. 🆕 Nova API (api/get-product-by-token.php):
+   - Busca product_id pelo token da compra
+   - Usa tabela order_list para encontrar produto
+   - Retorna ID correto do produto
+
+3. 🔍 Debug Melhorado (api/upsell-simple.php):
+   - Logs detalhados de busca de produto
+   - Lista produtos disponíveis em caso de erro
+   - Mostra product_id sendo buscado
+
+4. 🧪 Arquivo de Debug (admin/upsells/debug_product_id.php):
+   - Testa extração de token da URL
+   - Mostra pedidos recentes
+   - Lista produtos disponíveis
+   - Testa API de busca
+
+📋 COMO DEBUGAR:
+
+1. 🔍 Acesse o debug específico:
+   https://tropicapremios.site/admin/upsells/debug_product_id.php
+
+2. 📊 Verifique os resultados:
+   - ✅ Token extraído da URL
+   - ✅ Pedido encontrado pelo token
+   - ✅ Product ID do pedido
+   - ✅ Produto encontrado na tabela
+   - ✅ API funcionando
+
+3. 🔍 Se houver erro, verifique:
+   - Se existe pedido com o token
+   - Se o product_id do pedido existe
+   - Se o produto está ativo (status = '1')
+
+🧪 COMO TESTAR:
+
+1. 🔍 Acesse: https://tropicapremios.site/admin/upsells/debug_product_id.php
+2. 📊 Verifique se todos os dados estão corretos
+3. 🎯 Se tudo OK, teste o modal:
+   - Acesse uma página de compra
+   - Feche modal do WhatsApp
+   - Verifique logs no console
+   - Clique "Participar"
+
+📋 LOGS ESPERADOS:
+
+No console do navegador:
+```
+Upsell: Extraindo product_id da página...
+Upsell: Token de compra encontrado: abc123...
+Upsell: Buscando product_id pelo token: abc123...
+Upsell: Resposta da API: {"success":true,"product_id":"1"}
+Upsell: Product ID encontrado: 1
+```
+
+No arquivo de debug:
+```
+Token extraído: abc123...
+Pedido encontrado:
+- ID: 123
+- Product ID: 1
+- Customer ID: 456
+- Total: R$ 100.00
+
+Produto encontrado:
+- ID: 1
+- Nome: Produto X
+- Preço: R$ 10.00
+- Status: 1
+```
+
+🚨 POSSÍVEIS PROBLEMAS:
+
+1. ❌ Token não encontrado na URL:
+   - Verifique se está em página /compra/[token]
+   - Verifique se token existe na tabela order_list
+
+2. ❌ Pedido não encontrado:
+   - Verifique se token está correto
+   - Verifique se pedido existe na tabela
+
+3. ❌ Product ID não existe:
+   - Verifique se produto existe na tabela product_list
+   - Verifique se produto está ativo (status = '1')
+
+4. ❌ Produto inativo:
+   - Verifique status do produto
+   - Ative produto se necessário
+
+🔧 SOLUÇÕES:
+
+1. 🗄️ Verifique dados no banco:
+   ```sql
+   SELECT * FROM order_list WHERE order_token = 'SEU_TOKEN';
+   SELECT * FROM product_list WHERE id = PRODUCT_ID;
+   ```
+
+2. 🔍 Execute o debug:
+   - Acesse: https://tropicapremios.site/admin/upsells/debug_product_id.php
+   - Verifique todos os dados
+   - Identifique onde está o problema
+
+3. 🛠️ Corrija dados se necessário:
+   - Ative produto: UPDATE product_list SET status = '1' WHERE id = X;
+   - Verifique pedido: SELECT * FROM order_list WHERE id = X;
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ Token extraído corretamente
+- ✅ Pedido encontrado
+- ✅ Product ID correto
+- ✅ Produto encontrado e ativo
+- ✅ Modal funcionando
+- ✅ Pedido criado com sucesso
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Execute o debug: https://tropicapremios.site/admin/upsells/debug_product_id.php
+2. Verifique se todos os dados estão corretos
+3. Se houver erro, identifique qual etapa falhou
+4. Corrija o problema identificado
+5. Teste o modal completo
+6. Reporte resultado final
+
+🎉 SISTEMA DEVE FUNCIONAR APÓS CORREÇÕES!
+
+O problema do "Produto não encontrado" deve ser resolvido!

@@ -1,0 +1,42 @@
+🧪 TESTE DO MODAL DE UPSELL PÓS-WHATSAPP
+
+📋 COMO TESTAR:
+
+1. Acesse uma página de compra: https://tropicapremios.site/compra/[token]
+2. Aguarde o modal do WhatsApp aparecer automaticamente
+3. Clique no botão "Fechar" ou "Participe do nosso grupo no WhatsApp"
+4. Após fechar o modal do WhatsApp, aguarde 1 segundo
+5. O modal de upsell deve aparecer com:
+   - Título: "Criar reserva"
+   - Seção amarela com oferta de mais cotas
+   - Campo de CPF
+   - Botão "Continuar →"
+
+🔍 VERIFICAÇÃO NO CONSOLE:
+- Abra o DevTools (F12)
+- Vá na aba Console
+- Você deve ver as mensagens:
+  - "Upsell: Página de compra detectada, aguardando modal do WhatsApp..."
+  - "Upsell: Modal do WhatsApp fechado, exibindo upsell..."
+  - "Upsell: Configurações carregadas, exibindo modal..."
+
+📊 DADOS EXTRAÍDOS:
+O sistema deve extrair automaticamente:
+- Quantidade de cotas compradas
+- Valor total da compra
+- Nome do produto
+
+🎯 OFERTA CALCULADA:
+Baseado na quantidade comprada e nas regras configuradas:
+- Exemplo: Se comprou 50+ cotas, oferece desconto de 20%
+- Calcula preço por cota com desconto
+- Sugere quantidade adicional (mínimo 50 cotas)
+
+⚠️ IMPORTANTE:
+- O upsell só aparece APÓS fechar o modal do WhatsApp
+- Não aparece se já foi mostrado uma vez
+- Auto-fecha após 30 segundos
+- Requer CPF para continuar
+
+🚀 PRÓXIMO PASSO:
+Implementar a lógica de redirecionamento para novo checkout

@@ -1,0 +1,82 @@
+🔧 DEBUG DOS PROBLEMAS DE UPSELL
+
+❌ PROBLEMAS IDENTIFICADOS:
+1. Config de percentuais não está funcionando
+2. Modal de desistência continua igual sem as regras
+3. Pós-venda não funcionou
+
+✅ CORREÇÕES APLICADAS:
+
+1. 📁 ARQUIVOS CORRIGIDOS:
+   - api/upsell-config.php (corrigido require_once)
+   - admin/upsells/config.php (corrigido require_once)
+   - assets/js/upsell-simple.js (adicionado logs de debug)
+
+2. 🧪 ARQUIVOS DE TESTE CRIADOS:
+   - admin/upsells/test_api.php (testa API de configuração)
+   - admin/upsells/debug_js.html (testa JavaScript)
+
+📋 COMO TESTAR:
+
+1. 🔍 TESTE DA API:
+   - Acesse: https://tropicapremios.site/admin/upsells/test_api.php
+   - Verifique se a tabela existe e tem dados
+   - Verifique se a API retorna dados corretos
+
+2. 🎯 TESTE DO JAVASCRIPT:
+   - Acesse: https://tropicapremios.site/admin/upsells/debug_js.html
+   - Clique em "Testar API" para verificar conexão
+   - Clique em "Testar Modal" para verificar criação
+
+3. 🔧 TESTE COMPLETO:
+   - Acesse uma página de compra: /compra/[token]
+   - Abra o DevTools (F12) → Console
+   - Aguarde o modal do WhatsApp aparecer
+   - Feche o modal
+   - Verifique os logs no console:
+     - "Upsell: Página de compra detectada..."
+     - "Upsell: Modal do WhatsApp fechado..."
+     - "Upsell: Buscando configurações..."
+     - "Upsell: Resposta da API: {...}"
+     - "Upsell: Configurações carregadas: {...}"
+
+🚨 POSSÍVEIS PROBLEMAS:
+
+1. ❌ Tabela não existe:
+   - Execute: mysql -u root -p -e "USE tropicapremios; SOURCE admin/upsells/sql_simples.sql;"
+
+2. ❌ API não funciona:
+   - Verifique se /api/upsell-config.php está acessível
+   - Verifique logs de erro do servidor
+
+3. ❌ JavaScript não executa:
+   - Verifique se /assets/js/upsell-simple.js está carregando
+   - Verifique console do navegador para erros
+
+4. ❌ Modal não aparece:
+   - Verifique se o modal do WhatsApp tem ID "paymentModal"
+   - Verifique se o script está sendo incluído na página
+
+🔍 LOGS IMPORTANTES:
+
+No console do navegador, você deve ver:
+- "Upsell: Página de compra detectada, aguardando modal do WhatsApp..."
+- "Upsell: Modal do WhatsApp fechado, exibindo upsell..."
+- "Upsell: Buscando configurações..."
+- "Upsell: Resposta da API: {success: true, config: {...}}"
+- "Upsell: Configurações carregadas: {abandonment_rules: [...], post_purchase_rules: [...]}"
+
+📊 CONFIGURAÇÃO CORRETA:
+
+As regras devem estar assim no banco:
+- abandonment_rules: [{"min_qty":50,"discount":20},{"min_qty":100,"discount":30},{"min_qty":200,"discount":40}]
+- post_purchase_rules: [{"min_qty":25,"discount":15},{"min_qty":50,"discount":25},{"min_qty":100,"discount":35}]
+
+🎯 PRÓXIMOS PASSOS:
+
+1. Execute os testes de debug
+2. Verifique os logs no console
+3. Reporte os erros encontrados
+4. Ajuste conforme necessário
+
+🚀 SISTEMA DEVE FUNCIONAR APÓS CORREÇÕES!

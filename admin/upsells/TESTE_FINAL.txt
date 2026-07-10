@@ -1,0 +1,37 @@
+🚀 IMPLEMENTAÇÃO COMPLETA DO SISTEMA DE UPSELLS
+
+✅ O QUE FOI IMPLEMENTADO:
+
+1. 📁 ARQUIVOS CRIADOS:
+   - admin/upsells/index.php (página principal)
+   - admin/upsells/config.php (configuração de percentuais)
+   - admin/upsells/sql_simples.sql (estrutura do banco)
+   - assets/js/upsell-simple.js (script do modal)
+   - api/upsell-config.php (API para buscar configurações)
+
+2. 🔧 ARQUIVOS MODIFICADOS:
+   - admin/inc/header.php (adicionado menu "Upsells")
+   - admin/products/inc/header.php (adicionado menu "Upsells")
+   - admin/index.php (redirecionamento para upsells)
+   - pages/orders/view_order.php (adicionado script de upsell)
+
+3. 🎯 FUNCIONALIDADES:
+   - Upsell aparece automaticamente nas páginas /compra/[id]
+   - Modal aparece após 3 segundos
+   - Descontos progressivos baseados na quantidade
+   - Configuração via painel admin
+   - Auto-fechamento após 30 segundos
+
+📋 COMO TESTAR:
+
+1. Acesse: https://tropicapremios.site/admin/?page=upsells
+2. Clique em "Configurar Percentuais"
+3. Configure os descontos (ex: 50+ cotas = 20% desconto)
+4. Salve as configurações
+5. Acesse uma página de compra: https://tropicapremios.site/compra/[token]
+6. Aguarde 3 segundos - o modal de upsell deve aparecer!
+
+🔧 CONFIGURAÇÃO DO BANCO:
+Execute o SQL em admin/upsells/sql_simples.sql no seu banco de dados.
+
+🎉 SISTEMA PRONTO PARA USO!

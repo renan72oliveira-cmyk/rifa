@@ -1,0 +1,84 @@
+🚀 SISTEMA DE UPSELLS SIMPLES - INSTRUÇÕES
+
+✅ O QUE FOI CRIADO:
+
+1. **Página de Configuração** - `admin/upsells/config.php`
+   - Configure percentuais de desconto para ambos os tipos
+   - 3 regras para cada tipo (desistência e pós-compra)
+   - Interface simples e funcional
+
+2. **Script de Upsell** - `assets/js/upsell-simple.js`
+   - Aparece automaticamente nas páginas de compra
+   - Modal simples com descontos progressivos
+   - Auto-fecha após 30 segundos
+
+3. **API de Configuração** - `api/upsell-config.php`
+   - Busca configurações do banco
+   - Retorna dados em JSON
+
+4. **SQL Simples** - `admin/upsells/sql_simples.sql`
+   - Apenas 1 tabela necessária
+   - Configurações padrão incluídas
+
+📋 COMO USAR:
+
+1. **Execute o SQL:**
+   - Copie o conteúdo de `sql_simples.sql`
+   - Execute no seu banco de dados
+
+2. **Configure os Percentuais:**
+   - Acesse: `https://seusite.com/admin/?page=upsells`
+   - Clique em "Configurar Percentuais"
+   - Defina as regras de desconto
+   - Salve as configurações
+
+3. **Adicione o Script nas Páginas de Compra:**
+   - Adicione esta linha nas páginas de compra (/compra/[id]):
+   ```html
+   <script src="/assets/js/upsell-simple.js"></script>
+   ```
+
+4. **Teste:**
+   - Acesse uma página de compra
+   - Aguarde 3 segundos
+   - O modal de upsell deve aparecer
+
+🎯 FUNCIONALIDADES:
+
+✅ **Configuração de Percentuais:**
+- 3 regras para desistência (ex: 50+ cotas = 20% OFF)
+- 3 regras para pós-compra (ex: 25+ cotas = 15% OFF)
+- Interface simples de configurar
+
+✅ **Upsell Automático:**
+- Aparece nas páginas de compra
+- Mostra descontos progressivos
+- Modal responsivo
+- Auto-fecha após 30 segundos
+
+✅ **Sistema Simples:**
+- Apenas 1 tabela no banco
+- Sem conflitos de CSS
+- Não quebra o site
+- Fácil de manter
+
+📱 RESPONSIVO:
+- Funciona em desktop e mobile
+- Modal adaptável
+- Botões touch-friendly
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Execute o SQL
+2. Configure os percentuais
+3. Adicione o script nas páginas de compra
+4. Teste o funcionamento
+
+💡 DICAS:
+
+- Configure percentuais atrativos mas não muito altos
+- Teste em diferentes dispositivos
+- Monitore a conversão
+- Ajuste os percentuais conforme necessário
+
+🎉 **SISTEMA SIMPLES E FUNCIONAL!**

@@ -1,0 +1,165 @@
+🔧 MODAL DE ABANDONMENT CORRIGIDO!
+
+❌ PROBLEMA IDENTIFICADO:
+- Modal de abandonment não aparecia
+- Log mostrava: "Regras encontradas para abandonment : undefined"
+- Log mostrava: "Nenhuma regra encontrada para abandonment"
+- Problema na estrutura da resposta da API
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 Correção no JavaScript (assets/js/upsell-fixed.js):
+   - Mudança: `this.calculateUpsellOffer(config, type)` 
+   - Para: `this.calculateUpsellOffer(config.config, type)`
+   - Agora acessa corretamente as regras dentro de `config.config`
+
+2. 🎯 Correção na API (api/upsell-config.php):
+   - Estrutura das regras padrão corrigida
+   - Campos: `min_quantity`, `additional_quantity`, `discount_percent`
+   - Compatível com o JavaScript
+
+📋 ESTRUTURA CORRIGIDA:
+
+**Antes (Erro):**
+```javascript
+// JavaScript esperava: config.abandonment_rules
+// Mas API retornava: config.config.abandonment_rules
+const rules = config.abandonment_rules; // undefined
+```
+
+**Depois (Correto):**
+```javascript
+// JavaScript agora acessa: config.config.abandonment_rules
+const rules = config.config.abandonment_rules; // array de regras
+```
+
+📋 REGRAS PADRÃO CONFIGURADAS:
+
+**Abandonment Rules:**
+- 50+ cotas → +100 cotas com 20% desconto
+- 100+ cotas → +150 cotas com 30% desconto  
+- 200+ cotas → +200 cotas com 40% desconto
+
+**Post Purchase Rules:**
+- 25+ cotas → +50 cotas com 15% desconto
+- 50+ cotas → +100 cotas com 25% desconto
+- 100+ cotas → +150 cotas com 35% desconto
+
+📋 COMO TESTAR:
+
+1. **🔍 Acesse a página de compra:**
+   ```
+   https://tropicapremios.site/compra/d3ddfb262a3f94788bd6eeead9084c27
+   ```
+
+2. **🧪 Teste Manual (Mais Fácil):**
+   - Procure o botão "🧪 Testar Modal Desistência" no canto superior direito
+   - Clique no botão
+   - Modal de abandonment deve aparecer
+
+3. **🖱️ Teste de Saída de Mouse:**
+   - Mova o mouse rapidamente para fora da janela (para cima)
+   - Modal de abandonment deve aparecer
+
+4. **⌨️ Teste de Tecla ESC:**
+   - Pressione a tecla ESC
+   - Modal de abandonment deve aparecer
+
+5. **⏰ Teste de Inatividade:**
+   - Pare de interagir com a página por 30 segundos
+   - Modal de abandonment deve aparecer automaticamente
+
+📊 LOGS ESPERADOS AGORA:
+
+**Cenário 1 - Teste Manual:**
+```
+Upsell: Teste manual do modal de desistência
+Upsell: showUpsell chamado para tipo: abandonment
+Upsell: upsellShown: false
+Upsell: Buscando configurações para abandonment
+Upsell: Configurações recebidas: {success: true, config: {abandonment_rules: [...], post_purchase_rules: [...]}}
+Upsell: Calculando oferta para tipo: abandonment
+Upsell: currentQuantity: 190
+Upsell: currentPrice: 13.3
+Upsell: Regras encontradas para abandonment : [{min_quantity: 50, additional_quantity: 100, discount_percent: 20}, ...]
+Upsell: Verificando regra: {min_quantity: 50, additional_quantity: 100, discount_percent: 20}
+Upsell: currentQuantity >= rule.min_quantity? true
+Upsell: rule.discount_percent > maxDiscount? true
+Upsell: Nova melhor oferta: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 10.64, totalNewPrice: 1064}
+Upsell: Melhor oferta final: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 10.64, totalNewPrice: 1064}
+Upsell: Exibindo modal...
+Upsell: Modal exibido com sucesso
+```
+
+**Cenário 2 - Detecção de Saída:**
+```
+Upsell: Intenção de saída detectada
+Upsell: showUpsell chamado para tipo: abandonment
+Upsell: upsellShown: false
+Upsell: Buscando configurações para abandonment
+Upsell: Configurações recebidas: {success: true, config: {abandonment_rules: [...], post_purchase_rules: [...]}}
+Upsell: Calculando oferta para tipo: abandonment
+Upsell: currentQuantity: 190
+Upsell: currentPrice: 13.3
+Upsell: Regras encontradas para abandonment : [{min_quantity: 50, additional_quantity: 100, discount_percent: 20}, ...]
+Upsell: Verificando regra: {min_quantity: 50, additional_quantity: 100, discount_percent: 20}
+Upsell: currentQuantity >= rule.min_quantity? true
+Upsell: rule.discount_percent > maxDiscount? true
+Upsell: Nova melhor oferta: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 10.64, totalNewPrice: 1064}
+Upsell: Melhor oferta final: {additionalQuantity: 100, discountPercent: 20, discountedPrice: 10.64, totalNewPrice: 1064}
+Upsell: Exibindo modal...
+Upsell: Modal exibido com sucesso
+```
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ Regras são encontradas corretamente
+- ✅ Oferta é calculada com sucesso
+- ✅ Modal de abandonment aparece
+- ✅ Logs mostram "Modal exibido com sucesso"
+- ✅ Modal funciona com todos os métodos de detecção
+
+🚨 SE AINDA NÃO FUNCIONAR:
+
+1. **❌ Verifique se regras são encontradas:**
+   - Log deve mostrar: "Regras encontradas para abandonment : [...]"
+   - NÃO deve mostrar: "undefined"
+
+2. **❌ Verifique se oferta é calculada:**
+   - Log deve mostrar: "Melhor oferta final: {...}"
+   - NÃO deve mostrar: "null"
+
+3. **❌ Verifique se modal é exibido:**
+   - Log deve mostrar: "Modal exibido com sucesso"
+   - Modal deve aparecer na tela
+
+🔧 SOLUÇÕES:
+
+1. **🗄️ Se regras ainda não são encontradas:**
+   - Verificar se API está retornando `config.config.abandonment_rules`
+   - Verificar se banco de dados tem dados
+   - Verificar se estrutura está correta
+
+2. **🔢 Se oferta não é calculada:**
+   - Verificar se `currentQuantity` atende `min_quantity`
+   - Verificar se regras estão corretas
+   - Verificar se campos estão corretos
+
+3. **🎭 Se modal não é exibido:**
+   - Verificar se `displayUpsellModal` tem erro
+   - Verificar se CSS está correto
+   - Verificar se modal está sendo criado
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Acesse a página de compra
+2. Teste o botão manual no canto superior direito
+3. Verifique os logs no console
+4. Confirme se modal aparece
+5. Teste outros métodos de detecção
+6. Reporte resultado
+
+🎉 MODAL DE ABANDONMENT CORRIGIDO!
+
+Agora o modal de abandonment deve aparecer corretamente!

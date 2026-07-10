@@ -1,0 +1,120 @@
+🔧 TESTE DA API DE TOKEN CORRIGIDA!
+
+❌ PROBLEMA IDENTIFICADO:
+- API não estava coletando corretamente da tabela order_list
+- Falta de logs de debug
+- Não verificava se produto existe
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 API Melhorada (api/get-product-by-token.php):
+   - Logs detalhados de debug
+   - Busca completa do pedido (id, customer_id, product_id, etc.)
+   - Verifica se produto existe na tabela product_list
+   - Mostra tokens existentes em caso de erro
+   - Resposta mais completa com dados do produto
+
+2. 🧪 Arquivo de Teste (admin/upsells/test_token_api.php):
+   - Testa se token existe na tabela order_list
+   - Verifica se produto existe
+   - Simula chamada da API
+   - Mostra estrutura da tabela
+   - Lista tokens existentes para debug
+
+📋 COMO TESTAR:
+
+1. 🔍 Acesse o arquivo de teste:
+   ```
+   https://tropicapremios.site/admin/upsells/test_token_api.php
+   ```
+
+2. 🧪 Teste a API diretamente:
+   ```
+   https://tropicapremios.site/api/get-product-by-token.php?token=b15e79a8e01b385c5fc567f859c073ec
+   ```
+
+3. 📱 Teste na página de compra:
+   - Acesse: https://tropicapremios.site/compra/b15e79a8e01b385c5fc567f859c073ec
+   - Abra console (F12)
+   - Aguarde modal do WhatsApp
+   - Feche o modal
+   - Verifique logs no console
+
+📊 LOGS ESPERADOS:
+
+No console do navegador:
+```
+Upsell: Extraindo product_id da página...
+Upsell: Token de compra encontrado: b15e79a8e01b385c5fc567f859c073ec
+Upsell: Buscando product_id pelo token: b15e79a8e01b385c5fc567f859c073ec
+Upsell: Resposta da API: {"success":true,"product_id":"1","order_id":"11197","product_name":"Pop 110i 2022 0km","product_price":"0.07","message":"Produto encontrado com sucesso"}
+Upsell: Product ID encontrado: 1
+```
+
+No log do PHP (error_log):
+```
+API get-product-by-token: Iniciando
+API get-product-by-token: Token recebido: b15e79a8e01b385c5fc567f859c073ec
+API get-product-by-token: Resultados encontrados: 1
+API get-product-by-token: Pedido encontrado: {"id":"11197","customer_id":"123","product_id":"1",...}
+API get-product-by-token: Produto encontrado: {"id":"1","name":"Pop 110i 2022 0km","price":"0.07",...}
+```
+
+🚨 SE AINDA HOUVER PROBLEMA:
+
+1. ❌ Verifique se token existe na tabela:
+   ```sql
+   SELECT * FROM order_list WHERE order_token = 'b15e79a8e01b385c5fc567f859c073ec';
+   ```
+
+2. ❌ Verifique se produto existe:
+   ```sql
+   SELECT * FROM product_list WHERE id = 1;
+   ```
+
+3. ❌ Verifique estrutura da tabela:
+   ```sql
+   DESCRIBE order_list;
+   ```
+
+4. ❌ Verifique logs de erro do PHP:
+   - Procure por "API get-product-by-token" nos logs
+   - Verifique se há erros de conexão
+
+🔧 SOLUÇÕES:
+
+1. 🗄️ Se token não existe:
+   - Verifique se está na página correta
+   - Verifique se pedido foi criado corretamente
+
+2. 🔍 Se produto não existe:
+   ```sql
+   UPDATE product_list SET status = '1' WHERE id = 1;
+   ```
+
+3. 🛠️ Se API não funciona:
+   - Verifique permissões de arquivo
+   - Verifique se settings.php está correto
+   - Verifique logs de erro do PHP
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ Token encontrado na tabela order_list
+- ✅ Product ID extraído corretamente
+- ✅ Produto verificado na tabela product_list
+- ✅ API retorna dados completos
+- ✅ JavaScript recebe product_id válido
+- ✅ Modal funciona sem erro
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Execute o teste: https://tropicapremios.site/admin/upsells/test_token_api.php
+2. Teste a API: https://tropicapremios.site/api/get-product-by-token.php?token=b15e79a8e01b385c5fc567f859c073ec
+3. Teste na página de compra
+4. Verifique logs no console e PHP
+5. Reporte resultado
+
+🎉 API DEVE FUNCIONAR AGORA!
+
+A API foi corrigida para coletar corretamente da tabela order_list!

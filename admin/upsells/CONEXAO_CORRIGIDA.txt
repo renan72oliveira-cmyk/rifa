@@ -1,0 +1,140 @@
+🔧 CONEXÃO COM BANCO DE DADOS CORRIGIDA!
+
+❌ PROBLEMA IDENTIFICADO:
+- APIs não estavam usando a mesma configuração de conexão do sistema
+- Erro 500 ao executar queries
+- Falta de configuração adequada de banco de dados
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 API get-product-by-token.php:
+   - Agora usa require_once '../initialize.php'
+   - Usa require_once '../classes/DBConnection.php'
+   - Cria nova instância de DBConnection
+   - Usa $conn = $db->conn
+
+2. 🎯 API upsell-simple.php:
+   - Mesma configuração de conexão
+   - Logs de debug para conexão
+   - Verificação de estabelecimento de conexão
+
+3. 🎯 API get-active-product.php:
+   - Mesma configuração de conexão
+   - Fallback para produto ativo
+
+4. 🧪 Arquivo de Teste (admin/upsells/test_connection.php):
+   - Testa configurações carregadas
+   - Testa conexão com banco
+   - Testa queries na tabela order_list
+   - Testa query específica com token
+   - Testa API diretamente
+
+📋 CONFIGURAÇÃO USADA:
+
+Arquivo initialize.php:
+- DB_SERVER: localhost
+- DB_USERNAME: u109033675_tropicaa
+- DB_PASSWORD: 4/BWoW$JCA:f
+- DB_NAME: u109033675_tropicaa
+
+Classe DBConnection:
+- Usa mysqli com charset utf8mb4
+- Tratamento de erros de conexão
+- Fechamento automático de conexão
+
+📋 COMO TESTAR:
+
+1. 🔍 Acesse o teste de conexão:
+   ```
+   https://tropicapremios.site/admin/upsells/test_connection.php
+   ```
+
+2. 🧪 Teste a API corrigida:
+   ```
+   https://tropicapremios.site/api/get-product-by-token.php?token=b15e79a8e01b385c5fc567f859c073ec
+   ```
+
+3. 📱 Teste na página de compra:
+   - Acesse: https://tropicapremios.site/compra/b15e79a8e01b385c5fc567f859c073ec
+   - Abra console (F12)
+   - Aguarde modal do WhatsApp
+   - Feche o modal
+   - Verifique logs no console
+
+📊 LOGS ESPERADOS:
+
+No console do navegador:
+```
+Upsell: Extraindo product_id da página...
+Upsell: Token de compra encontrado: b15e79a8e01b385c5fc567f859c073ec
+Upsell: Buscando product_id pelo token: b15e79a8e01b385c5fc567f859c073ec
+Upsell: Resposta da API: {"success":true,"product_id":"1","order_id":"11197","product_name":"Pop 110i 2022 0km","product_price":"0.07","message":"Produto encontrado com sucesso"}
+Upsell: Product ID encontrado: 1
+```
+
+No log do PHP (error_log):
+```
+API get-product-by-token: Iniciando
+API get-product-by-token: Token recebido: b15e79a8e01b385c5fc567f859c073ec
+API get-product-by-token: Conexão estabelecida
+API get-product-by-token: Resultados encontrados: 1
+API get-product-by-token: Pedido encontrado: {"id":"11197","customer_id":"123","product_id":"1",...}
+API get-product-by-token: Produto encontrado: {"id":"1","name":"Pop 110i 2022 0km","price":"0.07",...}
+```
+
+🚨 SE AINDA HOUVER PROBLEMA:
+
+1. ❌ Verifique se initialize.php existe:
+   - Arquivo deve estar na raiz do projeto
+   - Deve conter as constantes DB_*
+
+2. ❌ Verifique se DBConnection.php existe:
+   - Arquivo deve estar em classes/DBConnection.php
+   - Deve conter a classe DBConnection
+
+3. ❌ Verifique permissões de arquivo:
+   - APIs devem ter permissão de leitura
+   - Diretório classes deve ter permissão de leitura
+
+4. ❌ Verifique logs de erro do PHP:
+   - Procure por "API get-product-by-token" nos logs
+   - Verifique se há erros de conexão
+
+🔧 SOLUÇÕES:
+
+1. 🗄️ Se initialize.php não existe:
+   - Crie o arquivo com as configurações corretas
+   - Verifique se as credenciais estão corretas
+
+2. 🔍 Se DBConnection.php não existe:
+   - Crie a classe com a configuração correta
+   - Verifique se a classe está funcionando
+
+3. 🛠️ Se APIs não funcionam:
+   - Verifique permissões de arquivo
+   - Verifique se não há erros de sintaxe
+   - Verifique logs de erro do PHP
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ Conexão estabelecida com sucesso
+- ✅ Queries executando corretamente
+- ✅ Token encontrado na tabela order_list
+- ✅ Product ID extraído corretamente
+- ✅ API retorna dados completos
+- ✅ JavaScript recebe product_id válido
+- ✅ Modal funciona sem erro
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Execute o teste: https://tropicapremios.site/admin/upsells/test_connection.php
+2. Verifique se conexão está funcionando
+3. Teste a API: https://tropicapremios.site/api/get-product-by-token.php?token=b15e79a8e01b385c5fc567f859c073ec
+4. Teste na página de compra
+5. Verifique logs no console e PHP
+6. Reporte resultado
+
+🎉 CONEXÃO DEVE FUNCIONAR AGORA!
+
+As APIs foram corrigidas para usar a mesma configuração de conexão do sistema!

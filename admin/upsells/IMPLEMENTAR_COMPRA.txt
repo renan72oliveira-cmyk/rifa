@@ -1,0 +1,102 @@
+🚀 COMO IMPLEMENTAR O UPSELL NAS PÁGINAS DE COMPRA
+
+✅ O upsell vai funcionar na tela de /compra/[id]!
+
+📋 PASSOS PARA IMPLEMENTAR:
+
+1. **Execute o SQL primeiro:**
+   ```sql
+   -- Execute o conteúdo de admin/upsells/sql_simples.sql
+   ```
+
+2. **Adicione o script nas páginas de compra:**
+   
+   Nas páginas que contêm `/compra/` na URL, adicione esta linha antes do `</body>`:
+   
+   ```html
+   <script src="/assets/js/upsell-simple.js"></script>
+   ```
+
+3. **Exemplo de implementação:**
+   
+   Se sua página de compra é `/compra/123`, adicione:
+   
+   ```html
+   <!DOCTYPE html>
+   <html>
+   <head>
+       <!-- Seus meta tags e estilos -->
+   </head>
+   <body>
+       <!-- Conteúdo da página de compra -->
+       
+       <!-- Script de Upsell -->
+       <script src="/assets/js/upsell-simple.js"></script>
+   </body>
+   </html>
+   ```
+
+4. **Teste a implementação:**
+   
+   - Acesse: `https://seusite.com/admin/upsells/test_compra.php`
+   - Aguarde 3 segundos
+   - O modal de upsell deve aparecer
+
+🎯 COMO FUNCIONA:
+
+✅ **Detecção automática:**
+- O script detecta se a URL contém `/compra/`
+- Só executa em páginas de compra
+- Não interfere em outras páginas
+
+✅ **Timing:**
+- Aparece após 3 segundos de carregar a página
+- Não aparece se já foi mostrado
+- Auto-fecha após 30 segundos
+
+✅ **Configuração:**
+- Busca configurações do banco automaticamente
+- Mostra descontos progressivos configurados
+- Modal responsivo e funcional
+
+📱 RESPONSIVO:
+- Funciona em desktop e mobile
+- Modal adaptável
+- Botões touch-friendly
+
+🔧 DEBUG:
+
+Se não funcionar, verifique:
+
+1. **Console do navegador:**
+   - Abra F12 → Console
+   - Deve aparecer mensagens como:
+     - "Upsell: Página de compra detectada"
+     - "Upsell: Configurações carregadas"
+
+2. **Arquivos necessários:**
+   - `/assets/js/upsell-simple.js` (deve existir)
+   - `/api/upsell-config.php` (deve existir)
+   - Tabela `upsell_config` no banco
+
+3. **URL da página:**
+   - Deve conter `/compra/` na URL
+   - Exemplo: `/compra/123` ou `/compra/abc123`
+
+💡 DICAS:
+
+- Teste primeiro com a página de teste
+- Configure os percentuais antes de testar
+- Verifique se o script está sendo carregado
+- Use o console para debug
+
+🎉 **RESULTADO ESPERADO:**
+
+Quando funcionar corretamente:
+1. Usuário acessa página de compra
+2. Aguarda 3 segundos
+3. Modal de upsell aparece com descontos
+4. Usuário pode aceitar ou recusar
+5. Modal fecha automaticamente após 30 segundos
+
+✅ **SIM, VAI FUNCIONAR NA TELA DE /COMPRA!**

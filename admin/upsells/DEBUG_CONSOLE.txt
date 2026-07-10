@@ -1,0 +1,216 @@
+🔧 DEBUG COM LOGS DETALHADOS NO CONSOLE!
+
+❌ PROBLEMA IDENTIFICADO:
+- Erro HTTP 500 persistente
+- Falta de informações detalhadas sobre o erro
+- Necessidade de debug completo
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 JavaScript com Logs Detalhados (assets/js/upsell-complete.js):
+   - Logs organizados por seções
+   - Informações completas da requisição
+   - Detalhes da resposta HTTP
+   - Debug de JSON parsing
+   - Stack trace completo de erros
+
+2. 🎯 API de Debug (api/upsell-debug.php):
+   - Versão simplificada sem dependências externas
+   - Logs detalhados em cada etapa
+   - Resposta com informações de debug
+   - Sem funções de gateway complexas
+   - Token simples para teste
+
+📋 LOGS ADICIONADOS NO CONSOLE:
+
+1. 🔍 **INICIANDO PROCESSAMENTO DE UPSELL:**
+   - Dados do upsell
+   - Tipo (abandonment/post_purchase)
+   - Product ID
+   - Current Quantity
+
+2. 📤 **DADOS ENVIADOS PARA API:**
+   - product_id
+   - quantity
+   - discount
+   - original_quantity
+   - upsell_type
+
+3. 🌐 **FAZENDO REQUISIÇÃO PARA API:**
+   - URL da API
+   - Método HTTP
+
+4. 📥 **RESPOSTA RECEBIDA:**
+   - Status HTTP
+   - Status Text
+   - Headers
+   - OK status
+
+5. ❌ **ERRO HTTP DETECTADO:**
+   - Status de erro
+   - Conteúdo da resposta de erro
+
+6. 📄 **CONTEÚDO DA RESPOSTA:**
+   - Resposta completa da API
+
+7. 🔄 **JSON DECODIFICADO:**
+   - Resultado parseado
+
+8. ✅ **PEDIDO CRIADO COM SUCESSO:**
+   - Dados do pedido criado
+
+9. 🚀 **REDIRECIONANDO:**
+   - URL de destino
+
+10. ❌ **ERRO GERAL:**
+    - Tipo do erro
+    - Mensagem
+    - Stack trace completo
+
+📋 COMO USAR O DEBUG:
+
+1. 🔍 **Acesse a página de compra:**
+   ```
+   https://tropicapremios.site/compra/b15e79a8e01b385c5fc567f859c073ec
+   ```
+
+2. 📱 **Abra o console do navegador:**
+   - Pressione F12
+   - Vá para a aba "Console"
+
+3. 🎯 **Execute o upsell:**
+   - Aguarde modal do WhatsApp aparecer
+   - Feche o modal
+   - Clique "Participar" no upsell
+
+4. 📊 **Analise os logs:**
+   - Procure por seções com "==="
+   - Identifique onde o erro ocorre
+   - Verifique dados enviados e recebidos
+
+📊 LOGS ESPERADOS (SUCESSO):
+
+```
+=== INICIANDO PROCESSAMENTO DE UPSELL ===
+Dados do upsell: {additionalQuantity: 190, discountPercent: 30, originalPrice: 0.07, discountedPrice: 0.049, totalNewPrice: 9.31}
+Tipo: abandonment
+Product ID: 1
+Current Quantity: 190
+
+=== DADOS ENVIADOS PARA API ===
+product_id: 1
+quantity: 190
+discount: 30
+original_quantity: 190
+upsell_type: abandonment
+
+=== FAZENDO REQUISIÇÃO PARA API ===
+URL: /api/upsell-debug.php
+Método: POST
+
+=== RESPOSTA RECEBIDA ===
+Status: 200
+Status Text: OK
+Headers: {content-type: "application/json", ...}
+OK: true
+
+=== CONTEÚDO DA RESPOSTA ===
+Resposta completa: {"success":true,"message":"Pedido de upsell criado com sucesso (debug)","data":{...},"debug":{...}}
+
+=== JSON DECODIFICADO ===
+Resultado: {success: true, message: "...", data: {...}, debug: {...}}
+
+=== PEDIDO CRIADO COM SUCESSO ===
+Dados do pedido: {order_id: 12345, order_token: "upsell_1234567890_1234", ...}
+
+=== REDIRECIONANDO ===
+URL de destino: /compra/upsell_1234567890_1234
+```
+
+📊 LOGS ESPERADOS (ERRO):
+
+```
+=== INICIANDO PROCESSAMENTO DE UPSELL ===
+...
+
+=== FAZENDO REQUISIÇÃO PARA API ===
+URL: /api/upsell-debug.php
+Método: POST
+
+=== RESPOSTA RECEBIDA ===
+Status: 500
+Status Text: Internal Server Error
+Headers: {...}
+OK: false
+
+=== ERRO HTTP DETECTADO ===
+Status: 500
+Status Text: Internal Server Error
+Conteúdo da resposta de erro: [conteúdo do erro PHP]
+
+=== ERRO GERAL ===
+Tipo do erro: Error
+Mensagem: Erro HTTP: 500 - Internal Server Error
+Stack trace: Error: Erro HTTP: 500 - Internal Server Error
+    at processUpsellOrder (upsell-complete.js:490)
+    ...
+```
+
+🚨 COMO INTERPRETAR OS LOGS:
+
+1. ❌ **Se Status = 500:**
+   - Verifique "Conteúdo da resposta de erro"
+   - Procure por mensagens de erro PHP
+   - Verifique se todas as dependências existem
+
+2. ❌ **Se JSON inválido:**
+   - Verifique "Conteúdo da resposta"
+   - Pode haver HTML de erro misturado com JSON
+   - Verifique se há warnings PHP
+
+3. ❌ **Se dados não enviados:**
+   - Verifique "DADOS ENVIADOS PARA API"
+   - Confirme se product_id não é null/undefined
+
+4. ❌ **Se conexão falha:**
+   - Verifique se API está acessível
+   - Teste URL diretamente no navegador
+
+🔧 SOLUÇÕES BASEADAS NOS LOGS:
+
+1. 🗄️ **Erro de banco de dados:**
+   - Verifique conexão
+   - Verifique se tabelas existem
+   - Verifique permissões
+
+2. 🔍 **Erro de função não encontrada:**
+   - Verifique se settings.php está correto
+   - Verifique se funções existem
+
+3. 🛠️ **Erro de sintaxe PHP:**
+   - Verifique logs de erro do PHP
+   - Verifique se não há caracteres especiais
+
+4. 📁 **Erro de arquivo não encontrado:**
+   - Verifique se initialize.php existe
+   - Verifique se DBConnection.php existe
+
+🎯 RESULTADO ESPERADO:
+
+Após analisar os logs:
+- ✅ Identificar exatamente onde o erro ocorre
+- ✅ Ver dados enviados e recebidos
+- ✅ Entender o tipo de erro
+- ✅ Aplicar correção específica
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Execute o upsell na página de compra
+2. Abra console (F12)
+3. Analise os logs detalhados
+4. Identifique onde o erro ocorre
+5. Reporte os logs encontrados
+
+🎉 DEBUG COMPLETO IMPLEMENTADO!
+
+Agora você tem logs detalhados para identificar exatamente onde está o problema!

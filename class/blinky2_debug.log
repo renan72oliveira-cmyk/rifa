@@ -1,0 +1,10 @@
+2025-10-10 10:38:55 - Raw secret key: sk_6c73fd8aca22de1e4d3500aaf8ca36d6c07a162a
+2025-10-10 10:38:55 - Token format: x:sk_6c73fd8aca22de1e4d3500aaf8ca36d6c07a162a
+2025-10-10 10:38:55 - Final secret key: eDpza182YzczZmQ4YWNhMjJkZTFlNGQzNTAwYWFmOGNhMzZkNmMwN2ExNjJh
+---
+{"amount":1330,"currency":"BRL","paymentMethod":"PIX","customer":{"name":"Calebe Breno  Nicolas Ramos","email":"calebe-ramos87@gruposantin.com.br","externalRef":20995,"document":{"number":"57151552661","type":"CPF"},"phone":"32985462355"},"items":[{"title":"Pedido #20995","unitPrice":1330,"quantity":1,"tangible":false,"externalRef":20995}],"shipping":{"fee":0,"address":{"street":"Endere\u00e7o do Cliente","streetNumber":"123","complement":"Complemento","zipCode":"00000000","neighborhood":"Bairro","city":"Cidade","state":"SP","country":"BR"}},"postbackUrl":"https:\/\/sortecerta.online\/webhook.php?notify=blinkybr","metadata":"{\"pedido_id\":20995,\"valor\":\"13.30\",\"cliente\":\"Calebe Breno  Nicolas Ramos\"}","pix":{"expiresInDays":"0"}}---
+2025-11-18 17:40:43 - Raw secret key: sk_6c73fd8aca22de1e4d3500aaf8ca36d6c07a162a
+2025-11-18 17:40:43 - Token format: x:sk_6c73fd8aca22de1e4d3500aaf8ca36d6c07a162a
+2025-11-18 17:40:43 - Final secret key: eDpza182YzczZmQ4YWNhMjJkZTFlNGQzNTAwYWFmOGNhMzZkNmMwN2ExNjJh
+---
+{"amount":1330,"currency":"BRL","paymentMethod":"PIX","customer":{"name":"renan assis","email":"teste@gmail.com","externalRef":20996,"document":{"number":"73805364601","type":"CPF"},"phone":"21991482721"},"items":[{"title":"Pedido #20996","unitPrice":1330,"quantity":1,"tangible":false,"externalRef":20996}],"shipping":{"fee":0,"address":{"street":"Endere\u00e7o do Cliente","streetNumber":"123","complement":"Complemento","zipCode":"00000000","neighborhood":"Bairro","city":"Cidade","state":"SP","country":"BR"}},"postbackUrl":"https:\/\/sortecerta.online\/webhook.php?notify=blinkybr","metadata":"{\"pedido_id\":20996,\"valor\":\"13.30\",\"cliente\":\"renan assis\"}","pix":{"expiresInDays":"0"}}---

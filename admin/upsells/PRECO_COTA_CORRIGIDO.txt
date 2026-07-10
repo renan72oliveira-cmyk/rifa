@@ -1,0 +1,177 @@
+🔧 PREÇO POR COTA CORRIGIDO!
+
+❌ PROBLEMA IDENTIFICADO:
+- Modal aparecia mas com valores incorretos
+- Preço estava sendo extraído como valor total (R$ 13,30)
+- Deveria ser preço por cota (R$ 0,07)
+- Cálculo do desconto estava errado
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 Extração Correta do Preço (assets/js/upsell-fixed.js):
+   - Primeiro tenta extrair da API response (`product_price`)
+   - Fallback: calcula preço por cota (valor total / quantidade)
+   - Logs detalhados para debug
+
+2. 🎯 Função `extractTokenFromUrl`:
+   - Extrai token da URL para usar na API
+   - Compatível com URLs `/compra/[token]`
+
+📋 CORREÇÃO DO PREÇO:
+
+**Antes (Erro):**
+```javascript
+// Extraía valor total da compra
+this.currentPrice = parseFloat(valueText.replace('R$', '').replace(',', '.')) || 0;
+// Resultado: 13.30 (valor total)
+```
+
+**Depois (Correto):**
+```javascript
+// 1. Tenta extrair da API response
+const response = await fetch(`/api/get-product-by-token.php?token=${token}`);
+const data = await response.json();
+if (data.success && data.product_price) {
+    this.currentPrice = parseFloat(data.product_price);
+    // Resultado: 0.07 (preço por cota)
+}
+
+// 2. Fallback: calcula preço por cota
+if (!this.currentPrice || this.currentPrice === 0) {
+    this.currentPrice = totalValue / this.currentQuantity;
+    // Resultado: 13.30 / 190 = 0.07 (preço por cota)
+}
+```
+
+📋 CÁLCULO CORRETO DO DESCONTO:
+
+**Antes (Erro):**
+```
+Preço por cota: 13.30 (valor total)
+Desconto: 30%
+Preço com desconto: 13.30 * (1 - 0.30) = 9.31
+Total: 9.31 * 100 = 931 (ERRADO!)
+```
+
+**Depois (Correto):**
+```
+Preço por cota: 0.07 (preço real)
+Desconto: 30%
+Preço com desconto: 0.07 * (1 - 0.30) = 0.049
+Total: 0.049 * 100 = 4.90 (CORRETO!)
+```
+
+📋 COMO TESTAR:
+
+1. **🔍 Acesse a página de compra:**
+   ```
+   https://tropicapremios.site/compra/d3ddfb262a3f94788bd6eeead9084c27
+   ```
+
+2. **🧪 Teste Manual:**
+   - Procure o botão "🧪 Testar Modal Desistência" no canto superior direito
+   - Clique no botão
+   - Modal de abandonment deve aparecer com valores corretos
+
+3. **🖱️ Teste de Saída de Mouse:**
+   - Mova o mouse rapidamente para fora da janela (para cima)
+   - Modal de abandonment deve aparecer com valores corretos
+
+4. **⌨️ Teste de Tecla ESC:**
+   - Pressione a tecla ESC
+   - Modal de abandonment deve aparecer com valores corretos
+
+📊 LOGS ESPERADOS AGORA:
+
+**Cenário 1 - Preço da API:**
+```
+Upsell: Dados extraídos: {quantity: 190, price: 0.07, product: 'ESPECIAL 210K NO PIX PARA OS TOP COMPRADORES!!', productId: 175}
+Upsell: Preço por cota extraído da API: 0.07
+Upsell: Calculando oferta para tipo: abandonment
+Upsell: currentQuantity: 190
+Upsell: currentPrice: 0.07
+Upsell: Regras encontradas para abandonment : [{min_quantity: 50, additional_quantity: 100, discount_percent: 20}, ...]
+Upsell: Verificando regra: {min_quantity: 100, additional_quantity: 100, discount_percent: 30}
+Upsell: currentQuantity >= rule.min_quantity? true
+Upsell: rule.discount_percent > maxDiscount? true
+Upsell: Nova melhor oferta: {additionalQuantity: 100, discountPercent: 30, discountedPrice: 0.049, totalNewPrice: 4.9}
+Upsell: Melhor oferta final: {additionalQuantity: 100, discountPercent: 30, discountedPrice: 0.049, totalNewPrice: 4.9}
+Upsell: Exibindo modal...
+Upsell: Modal exibido com sucesso
+```
+
+**Cenário 2 - Preço Calculado:**
+```
+Upsell: Dados extraídos: {quantity: 190, price: 0.07, product: 'ESPECIAL 210K NO PIX PARA OS TOP COMPRADORES!!', productId: 175}
+Upsell: Preço por cota calculado: 0.07 (total: 13.3 / quantidade: 190)
+Upsell: Calculando oferta para tipo: abandonment
+Upsell: currentQuantity: 190
+Upsell: currentPrice: 0.07
+Upsell: Regras encontradas para abandonment : [{min_quantity: 50, additional_quantity: 100, discount_percent: 20}, ...]
+Upsell: Verificando regra: {min_quantity: 100, additional_quantity: 100, discount_percent: 30}
+Upsell: currentQuantity >= rule.min_quantity? true
+Upsell: rule.discount_percent > maxDiscount? true
+Upsell: Nova melhor oferta: {additionalQuantity: 100, discountPercent: 30, discountedPrice: 0.049, totalNewPrice: 4.9}
+Upsell: Melhor oferta final: {additionalQuantity: 100, discountPercent: 30, discountedPrice: 0.049, totalNewPrice: 4.9}
+Upsell: Exibindo modal...
+Upsell: Modal exibido com sucesso
+```
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ Preço por cota: 0.07 (não 13.30)
+- ✅ Desconto aplicado corretamente
+- ✅ Preço com desconto: 0.049 (não 9.31)
+- ✅ Total: 4.90 (não 931)
+- ✅ Valores exibidos no modal corretos
+- ✅ Logs mostram preço correto
+
+🚨 SE AINDA NÃO FUNCIONAR:
+
+1. **❌ Verifique se preço é extraído da API:**
+   - Log deve mostrar: "Preço por cota extraído da API: 0.07"
+   - NÃO deve mostrar: "Preço por cota calculado"
+
+2. **❌ Verifique se preço é calculado corretamente:**
+   - Log deve mostrar: "Preço por cota calculado: 0.07 (total: 13.3 / quantidade: 190)"
+   - NÃO deve mostrar: "Preço por cota calculado: 13.3"
+
+3. **❌ Verifique se desconto é aplicado corretamente:**
+   - Log deve mostrar: "discountedPrice: 0.049"
+   - NÃO deve mostrar: "discountedPrice: 9.31"
+
+4. **❌ Verifique se total é calculado corretamente:**
+   - Log deve mostrar: "totalNewPrice: 4.9"
+   - NÃO deve mostrar: "totalNewPrice: 931"
+
+🔧 SOLUÇÕES:
+
+1. **🗄️ Se preço não é extraído da API:**
+   - Verificar se API retorna `product_price`
+   - Verificar se token é extraído corretamente
+   - Verificar se API está funcionando
+
+2. **🔢 Se preço não é calculado corretamente:**
+   - Verificar se valor total é extraído corretamente
+   - Verificar se quantidade é extraída corretamente
+   - Verificar se divisão está funcionando
+
+3. **🎭 Se modal não é exibido:**
+   - Verificar se `displayUpsellModal` tem erro
+   - Verificar se CSS está correto
+   - Verificar se modal está sendo criado
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Acesse a página de compra
+2. Teste o botão manual no canto superior direito
+3. Verifique os logs no console
+4. Confirme se preço por cota está correto (0.07)
+5. Confirme se valores no modal estão corretos
+6. Teste outros métodos de detecção
+7. Reporte resultado
+
+🎉 PREÇO POR COTA CORRIGIDO!
+
+Agora o modal deve aparecer com valores corretos!

@@ -1,0 +1,103 @@
+🔧 INTEGRAÇÃO DOS UPSELLS NAS PÁGINAS DE COMPRA
+
+Para que os upsells funcionem nas páginas de compra, você precisa incluir os scripts nas páginas existentes.
+
+📋 PASSOS PARA INTEGRAÇÃO:
+
+1. **IDENTIFICAR PÁGINAS DE COMPRA:**
+   - Páginas que contêm "/compra/" na URL
+   - Páginas de pagamento
+   - Páginas de confirmação
+
+2. **INCLUIR SCRIPTS:**
+   Adicione esta linha no final das páginas de compra (antes do </body>):
+   
+   ```php
+   <?php include 'includes/upsell-scripts.php'; ?>
+   ```
+
+3. **PÁGINAS QUE PRECISAM DA INTEGRAÇÃO:**
+   
+   **Para Upsell de Abandono:**
+   - Páginas de carrinho/compra
+   - Páginas de pagamento pendente
+   - Qualquer página onde usuário pode abandonar
+   
+   **Para Upsell Pós-Compra:**
+   - Páginas de confirmação de pagamento
+   - Páginas de sucesso da compra
+   - Páginas de "pagamento confirmado"
+
+4. **EXEMPLO DE INTEGRAÇÃO:**
+   
+   No arquivo da página de compra, adicione:
+   
+   ```php
+   <!DOCTYPE html>
+   <html>
+   <head>
+       <!-- Seus estilos e meta tags -->
+   </head>
+   <body>
+       <!-- Conteúdo da página -->
+       
+       <!-- Scripts de Upsell -->
+       <?php include 'includes/upsell-scripts.php'; ?>
+   </body>
+   </html>
+   ```
+
+5. **ATRIBUTOS DE DADOS:**
+   
+   Para melhor funcionamento, adicione estes atributos nos elementos:
+   
+   ```html
+   <!-- Elementos com dados do cliente -->
+   <span data-transaction>11193</span>
+   <span data-phone>(34) 99120-3297</span>
+   <span data-name>Joao Gabriel Martins Coelho</span>
+   <span data-cotas>190 Cota(s)</span>
+   <span data-valor>R$ 13,30</span>
+   
+   <!-- Para identificar páginas -->
+   <body data-purchase-page>
+   <body data-confirmed-payment> <!-- Para páginas de sucesso -->
+   ```
+
+6. **TESTE A INTEGRAÇÃO:**
+   
+   - Acesse uma página de compra
+   - Aguarde 2 minutos sem interagir (para teste de abandono)
+   - Ou simule uma compra confirmada (para teste pós-compra)
+   - Verifique se os modais aparecem
+
+7. **CONFIGURAÇÃO NO ADMIN:**
+   
+   - Acesse: https://seusite.com/admin/?page=upsells
+   - Execute o SQL do arquivo EXECUTAR_SQL.txt
+   - Crie upsells de teste
+   - Configure regras de desconto
+
+🎯 RESULTADO ESPERADO:
+
+✅ **Upsell de Abandono:**
+- Aparece após 2 minutos de inatividade
+- Oferece desconto progressivo
+- Salva carrinho abandonado
+
+✅ **Upsell Pós-Compra:**
+- Aparece após confirmação de pagamento
+- Incentiva compra adicional
+- Mostra resumo da compra atual
+
+📱 RESPONSIVO:
+- Funciona em desktop e mobile
+- Modais adaptáveis
+- Botões touch-friendly
+
+🚀 PRÓXIMOS PASSOS:
+1. Execute o SQL no banco
+2. Integre os scripts nas páginas
+3. Teste os upsells
+4. Configure regras de desconto
+5. Monitore conversões no admin

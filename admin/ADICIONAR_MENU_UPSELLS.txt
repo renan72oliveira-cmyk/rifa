@@ -1,0 +1,39 @@
+🔧 SOLUÇÃO PARA ADICIONAR O MENU DE UPSELLS
+
+✅ JÁ CONFIGURADO:
+- Sistema de roteamento funcionando
+- Página de upsells criada
+- Redirecionamento configurado
+
+📋 PARA ADICIONAR O MENU:
+
+1. ABRA: admin/inc/header.php
+
+2. PROCURE por esta linha (por volta da linha 280):
+   <li class="relative px-6 py-3">
+     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+       href="./?page=system_info">
+
+3. ADICIONE ANTES dessa linha:
+   <li class="relative px-6 py-3">
+     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+       href="./?page=upsells">
+       <i class="fa-duotone w-6 fa-chart-line text-lg"></i>
+       <span class="ml-4">Upsells</span>
+     </a>
+   </li>
+
+4. SALVE o arquivo
+
+🚀 TESTE AGORA:
+Acesse: https://seusite.com/admin/?page=upsells
+
+O sistema já está funcionando! O menu só precisa ser adicionado visualmente.
+
+📱 TAMBÉM ADICIONE NO MENU MOBILE:
+Procure pela seção mobile (por volta da linha 576) e adicione o mesmo código lá também.
+
+🎯 RESULTADO:
+- Botão "Upsells" aparecerá no menu
+- Ícone: gráfico de linha
+- Funciona igual aos outros botões como "Afiliados"

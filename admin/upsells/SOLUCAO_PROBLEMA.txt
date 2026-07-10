@@ -1,0 +1,52 @@
+🔧 SOLUÇÃO PARA O PROBLEMA DA TELA DE CONFIGURAÇÃO
+
+❌ PROBLEMA IDENTIFICADO:
+A tela de configuração dos upsells parou de aparecer devido a conflitos entre:
+1. Bootstrap CSS (usado na página de upsells)
+2. Tailwind CSS (usado no admin)
+3. Dupla inclusão do header.php
+
+✅ SOLUÇÕES APLICADAS:
+
+1. **Removido dupla inclusão do header:**
+   - Removido `require_once '../inc/header.php';` do início
+   - Removido `include '../inc/footer.php';` do final
+   - O admin/index.php já inclui o header
+
+2. **Convertido Bootstrap para Tailwind CSS:**
+   - Substituído `container-fluid` por `container px-6 mx-auto`
+   - Substituído `row` e `col-md-*` por `grid grid-cols-*`
+   - Substituído `card` por `bg-white dark:bg-gray-800 rounded-lg shadow`
+   - Substituído `btn btn-primary` por classes Tailwind
+   - Substituído `fas` por `fa-duotone` (consistente com admin)
+
+3. **Mantida funcionalidade:**
+   - Todos os botões e links funcionando
+   - Layout responsivo mantido
+   - Cores e estilos consistentes com o admin
+
+📋 PARA TESTAR:
+
+1. **Acesse:** https://seusite.com/admin/?page=upsells
+2. **Verifique se aparece:**
+   - Título "Gerenciar Upsells"
+   - Cards de Upsell de Desistência e Pós-Compra
+   - Botões de ação (Criar, Testar, Debug)
+   - Estatísticas coloridas
+
+3. **Se ainda não funcionar:**
+   - Teste: https://seusite.com/admin/upsells/test_simple.php
+   - Verifique se há erros no console do navegador
+   - Verifique se o menu "Upsells" aparece no sidebar
+
+🎯 RESULTADO ESPERADO:
+✅ Página carrega sem conflitos de CSS
+✅ Design consistente com o admin
+✅ Todos os elementos visíveis e funcionais
+✅ Responsivo em desktop e mobile
+
+🚀 PRÓXIMOS PASSOS:
+1. Execute o SQL do arquivo EXECUTAR_SQL.txt
+2. Teste a página de configuração
+3. Crie seu primeiro upsell
+4. Integre os scripts nas páginas de compra

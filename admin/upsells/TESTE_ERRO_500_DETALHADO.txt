@@ -1,0 +1,127 @@
+🔧 TESTE PARA CAPTURAR ERRO 500 DETALHADO!
+
+❌ PROBLEMA IDENTIFICADO:
+- Teste para em "✅ DBConnection.php incluído"
+- Erro 500 não é mostrado na resposta
+- Precisamos capturar o erro específico
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 Captura de Erro Detalhada (api/test-upsell-system.php):
+   - Captura erro de cada arquivo individualmente
+   - Retorna erro em JSON válido
+   - Mostra arquivo, linha e trace do erro
+   - Para execução no primeiro erro
+
+2. 🎯 Resposta JSON Válida:
+   - Sempre retorna JSON válido
+   - Inclui detalhes completos do erro
+   - Permite identificar problema específico
+
+📋 COMO TESTAR:
+
+1. **🔍 Acesse o teste atualizado:**
+   ```
+   https://tropicapremios.site/api/test-upsell-system.php
+   ```
+
+2. **📊 Verifique a resposta:**
+   - Deve mostrar erro específico em JSON
+   - Inclui arquivo, linha e trace
+   - Permite identificar problema exato
+
+📊 RESULTADOS ESPERADOS:
+
+**Cenário 1 - Erro em initialize.php:**
+```json
+{
+  "success": false,
+  "message": "Erro ao incluir initialize.php: [ERRO ESPECÍFICO]",
+  "error": "[ERRO ESPECÍFICO]",
+  "file": "/path/to/initialize.php",
+  "line": [NÚMERO DA LINHA],
+  "trace": "[STACK TRACE COMPLETO]",
+  "output": "=== TESTE UPSELL-SYSTEM.PHP ===\n1. Dados POST simulados:\nproduct_id: 175\nquantity: 100\ndiscount: 30\noriginal_quantity: 190\nupsell_type: post_purchase\n\n2. Incluindo arquivos...\n❌ Erro ao incluir initialize.php: [ERRO ESPECÍFICO]\nArquivo: /path/to/initialize.php\nLinha: [NÚMERO DA LINHA]\nTrace: [STACK TRACE COMPLETO]"
+}
+```
+
+**Cenário 2 - Erro em DBConnection.php:**
+```json
+{
+  "success": false,
+  "message": "Erro ao incluir DBConnection.php: [ERRO ESPECÍFICO]",
+  "error": "[ERRO ESPECÍFICO]",
+  "file": "/path/to/DBConnection.php",
+  "line": [NÚMERO DA LINHA],
+  "trace": "[STACK TRACE COMPLETO]",
+  "output": "=== TESTE UPSELL-SYSTEM.PHP ===\n1. Dados POST simulados:\nproduct_id: 175\nquantity: 100\ndiscount: 30\noriginal_quantity: 190\nupsell_type: post_purchase\n\n2. Incluindo arquivos...\n✅ initialize.php incluído\n❌ Erro ao incluir DBConnection.php: [ERRO ESPECÍFICO]\nArquivo: /path/to/DBConnection.php\nLinha: [NÚMERO DA LINHA]\nTrace: [STACK TRACE COMPLETO]"
+}
+```
+
+**Cenário 3 - Erro em settings.php:**
+```json
+{
+  "success": false,
+  "message": "Erro ao incluir settings.php: [ERRO ESPECÍFICO]",
+  "error": "[ERRO ESPECÍFICO]",
+  "file": "/path/to/settings.php",
+  "line": [NÚMERO DA LINHA],
+  "trace": "[STACK TRACE COMPLETO]",
+  "output": "=== TESTE UPSELL-SYSTEM.PHP ===\n1. Dados POST simulados:\nproduct_id: 175\nquantity: 100\ndiscount: 30\noriginal_quantity: 190\nupsell_type: post_purchase\n\n2. Incluindo arquivos...\n✅ initialize.php incluído\n✅ DBConnection.php incluído\n❌ Erro ao incluir settings.php: [ERRO ESPECÍFICO]\nArquivo: /path/to/settings.php\nLinha: [NÚMERO DA LINHA]\nTrace: [STACK TRACE COMPLETO]"
+}
+```
+
+🚨 POSSÍVEIS PROBLEMAS:
+
+1. **❌ Erro em initialize.php:**
+   - Constantes não definidas
+   - Dependências faltando
+   - Sintaxe incorreta
+
+2. **❌ Erro em DBConnection.php:**
+   - Constantes não definidas
+   - Dependências faltando
+   - Sintaxe incorreta
+
+3. **❌ Erro em settings.php:**
+   - Dependências faltando
+   - Sintaxe incorreta
+   - Conflitos de variáveis
+
+🔧 SOLUÇÕES:
+
+1. **🗄️ Se erro em initialize.php:**
+   - Verificar se constantes estão definidas
+   - Verificar se dependências existem
+   - Verificar sintaxe do arquivo
+
+2. **🔌 Se erro em DBConnection.php:**
+   - Verificar se constantes estão definidas
+   - Verificar se dependências existem
+   - Verificar sintaxe do arquivo
+
+3. **📋 Se erro em settings.php:**
+   - Verificar se dependências existem
+   - Verificar sintaxe do arquivo
+   - Verificar conflitos de variáveis
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Acesse `https://tropicapremios.site/api/test-upsell-system.php`
+2. Verifique a resposta JSON no navegador
+3. Identifique o erro específico
+4. Reporte o erro completo
+5. Aplique a correção necessária
+
+🎯 RESULTADO ESPERADO:
+
+Após o teste:
+- ✅ Erro específico é capturado
+- ✅ Resposta JSON válida é retornada
+- ✅ Arquivo e linha do erro são mostrados
+- ✅ Stack trace completo é incluído
+- ✅ Problema pode ser identificado e corrigido
+
+🎉 TESTE PARA ERRO 500 DETALHADO!
+
+Agora podemos capturar e ver exatamente qual é o erro!

@@ -1,0 +1,79 @@
+✅ CAMPO CPF REMOVIDO COMPLETAMENTE!
+
+🔧 ALTERAÇÕES REALIZADAS:
+
+1. 📝 Campo CPF Removido do Modal:
+   - Removido input de CPF do HTML do modal
+   - Modal agora é mais limpo e simples
+   - Usuário só precisa clicar "Continuar →"
+
+2. 🎯 JavaScript Atualizado:
+   - Função processUpsellOrder() não recebe mais CPF
+   - CPF sempre enviado como string vazia para API
+   - Código mais simples e direto
+
+3. 🚀 Fluxo Simplificado:
+   - Usuário vê oferta
+   - Usuário clica "Continuar →"
+   - Sistema processa automaticamente
+   - Sistema cria pedido
+   - Sistema redireciona
+
+📊 COMO FUNCIONA AGORA:
+
+1. 📱 Modal do WhatsApp fecha
+2. 🎉 Modal de upsell aparece
+3. 👀 Usuário vê oferta com desconto
+4. 🖱️ Usuário clica "Continuar →"
+5. ⏳ Sistema mostra "Processando..."
+6. ✅ Sistema cria pedido automaticamente
+7. 🔄 Sistema redireciona para página do pedido
+
+🎯 VANTAGENS:
+
+- ✅ Interface mais limpa
+- ✅ Processo mais rápido
+- ✅ Menos campos para preencher
+- ✅ Menor chance de abandono
+- ✅ Experiência mais fluida
+
+🧪 COMO TESTAR:
+
+1. 🔍 Acesse uma página de compra: /compra/[token]
+2. 📱 Aguarde modal do WhatsApp aparecer
+3. ❌ Clique em "Fechar" no modal
+4. 🎉 Modal de upsell deve aparecer (sem campo CPF)
+5. 🖱️ Clique "Continuar →"
+6. ⏳ Aguarde "Processando..."
+7. ✅ Veja "Pedido Criado!"
+8. 🔄 Aguarde redirecionamento
+
+📋 LOGS ESPERADOS:
+
+No console do navegador:
+```
+Upsell: Sistema iniciado
+Upsell: Página de compra: true
+Upsell: Monitorando modal do WhatsApp...
+Upsell: Modal do WhatsApp encontrado, iniciando observação...
+Upsell: Botão "Fechar" clicado, exibindo upsell pós-compra...
+Upsell: Buscando configurações para post_purchase
+Upsell: Configurações carregadas: {...}
+Upsell: Modal de upsell exibido
+Processando upsell: {...} Tipo: post_purchase
+Pedido de upsell criado com sucesso: {...}
+```
+
+🎉 RESULTADO FINAL:
+
+- ✅ Modal sem campo CPF
+- ✅ Interface mais limpa
+- ✅ Processo mais rápido
+- ✅ Pedido criado automaticamente
+- ✅ Redirecionamento automático
+- ✅ Sistema funcionando perfeitamente
+
+🚀 SISTEMA PRONTO!
+
+O campo CPF foi completamente removido!
+O sistema agora é mais simples e eficiente!

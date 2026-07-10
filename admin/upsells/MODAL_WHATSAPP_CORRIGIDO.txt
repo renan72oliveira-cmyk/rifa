@@ -1,0 +1,175 @@
+🔧 MODAL DO WHATSAPP CORRIGIDO!
+
+❌ PROBLEMA IDENTIFICADO:
+- Modal do WhatsApp continua reabrindo sem parar
+- Múltiplos listeners sendo executados
+- Observer não sendo desconectado
+- Eventos sendo disparados repetidamente
+
+✅ CORREÇÕES APLICADAS:
+
+1. 🎯 Controle de Estado Melhorado (assets/js/upsell-fixed.js):
+   - Variável local `modalClosed` para controlar execução
+   - Verificação dupla: `!modalClosed && !this.whatsappModalClosed`
+   - Marcação imediata de `upsellShown = true`
+
+2. 🧹 Limpeza de Listeners:
+   - `observer.disconnect()` para parar o observer
+   - `removeEventListener()` para remover listeners
+   - Prevenção de múltiplas execuções
+
+3. 🔄 Múltiplos Métodos de Detecção:
+   - Observer de mudanças de estilo
+   - Listener do botão de fechar
+   - Evento Bootstrap `hidden.bs.modal`
+   - Cada método limpa os outros após execução
+
+📋 CORREÇÕES IMPLEMENTADAS:
+
+1. **🎯 Controle de Estado:**
+   ```javascript
+   let modalClosed = false;
+   if (!modalClosed && !this.whatsappModalClosed) {
+       modalClosed = true;
+       this.whatsappModalClosed = true;
+       // ... executa upsell
+   }
+   ```
+
+2. **🧹 Limpeza de Observer:**
+   ```javascript
+   observer.disconnect(); // Para o observer
+   ```
+
+3. **🧹 Limpeza de Listeners:**
+   ```javascript
+   closeButton.removeEventListener('click', handleCloseClick);
+   modal.removeEventListener('hidden.bs.modal', handleBootstrapClose);
+   ```
+
+4. **⏰ Marcação Imediata:**
+   ```javascript
+   this.upsellShown = true; // Marca como mostrado imediatamente
+   ```
+
+📋 MÉTODOS DE DETECÇÃO:
+
+1. **👁️ Observer de Mudanças:**
+   - Monitora `style.display === 'none'`
+   - Desconecta após primeira execução
+   - Log: "Modal do WhatsApp fechado via observer"
+
+2. **🔘 Botão de Fechar:**
+   - Listener específico para `button[data-bs-dismiss="modal"]`
+   - Remove listener após execução
+   - Log: "Botão fechar do WhatsApp clicado"
+
+3. **🎭 Evento Bootstrap:**
+   - Listener para `hidden.bs.modal`
+   - Remove listener após execução
+   - Log: "Modal do WhatsApp fechado via Bootstrap"
+
+📋 COMO TESTAR:
+
+1. **🔍 Acesse a página de compra:**
+   ```
+   https://tropicapremios.site/compra/b15e79a8e01b385c5fc567f859c073ec
+   ```
+
+2. **📱 Abra o modal do WhatsApp:**
+   - Clique no botão do WhatsApp
+   - Modal deve aparecer
+
+3. **❌ Feche o modal do WhatsApp:**
+   - Clique no botão de fechar (X)
+   - OU clique fora do modal
+   - OU pressione ESC
+
+4. **✅ Verifique o comportamento:**
+   - Modal do WhatsApp deve fechar
+   - Upsell pós-compra deve aparecer UMA VEZ
+   - Modal do WhatsApp NÃO deve reabrir
+   - Upsell NÃO deve aparecer novamente
+
+📊 LOGS ESPERADOS:
+
+**Cenário 1 - Botão de Fechar:**
+```
+Upsell: Modal do WhatsApp encontrado
+Upsell: Botão fechar do WhatsApp clicado
+Upsell: Exibindo upsell pós-compra...
+Upsell: Exibindo upsell post_purchase...
+```
+
+**Cenário 2 - Clique Fora:**
+```
+Upsell: Modal do WhatsApp encontrado
+Upsell: Modal do WhatsApp fechado via observer
+Upsell: Exibindo upsell pós-compra...
+Upsell: Exibindo upsell post_purchase...
+```
+
+**Cenário 3 - Evento Bootstrap:**
+```
+Upsell: Modal do WhatsApp encontrado
+Upsell: Modal do WhatsApp fechado via Bootstrap
+Upsell: Exibindo upsell pós-compra...
+Upsell: Exibindo upsell post_purchase...
+```
+
+🚨 SE AINDA NÃO FUNCIONAR:
+
+1. **❌ Verifique se modal do WhatsApp existe:**
+   - Deve ter ID `paymentModal`
+   - Deve ter botão com `data-bs-dismiss="modal"`
+
+2. **❌ Verifique logs no console:**
+   - Deve mostrar "Modal do WhatsApp encontrado"
+   - Deve mostrar apenas UM método de fechamento
+   - NÃO deve mostrar múltiplas execuções
+
+3. **❌ Verifique se upsell aparece apenas uma vez:**
+   - Deve aparecer apenas UMA vez
+   - NÃO deve aparecer novamente
+   - NÃO deve reabrir o modal do WhatsApp
+
+🔧 SOLUÇÕES:
+
+1. **🗄️ Se modal não é encontrado:**
+   - Verifique se ID é `paymentModal`
+   - Verifique se modal existe no DOM
+   - Verifique se script está carregando
+
+2. **🔄 Se ainda reabre:**
+   - Verifique se outros scripts interferem
+   - Verifique se Bootstrap está funcionando
+   - Verifique se há conflitos de CSS
+
+3. **🛠️ Se upsell não aparece:**
+   - Verifique se `upsellShown` está sendo marcado
+   - Verifique se configurações existem
+   - Verifique se dados são extraídos
+
+🎯 RESULTADO ESPERADO:
+
+Após as correções:
+- ✅ Modal do WhatsApp fecha normalmente
+- ✅ Upsell pós-compra aparece UMA VEZ
+- ✅ Modal do WhatsApp NÃO reabre
+- ✅ Upsell NÃO aparece novamente
+- ✅ Logs mostram apenas uma execução
+- ✅ Listeners são limpos automaticamente
+
+🚀 PRÓXIMOS PASSOS:
+
+1. Acesse a página de compra
+2. Abra o modal do WhatsApp
+3. Feche o modal do WhatsApp
+4. Verifique se upsell aparece UMA VEZ
+5. Verifique se modal NÃO reabre
+6. Verifique logs no console
+7. Reporte resultado
+
+🎉 MODAL DO WHATSAPP CORRIGIDO!
+
+Agora o modal do WhatsApp não deve mais reabrir sem parar!
